@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ENEM+ - Meu Desempenho</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: 210 100% 50%;
+      --secondary: 210 20% 25%;
+      --accent: 210 100% 60%;
+      --success: 142 76% 36%;
+      --background: 220 15% 8%;
+      --foreground: 0 0% 98%;
+      --card: 220 15% 12%;
+      --muted: 220 15% 18%;
+      --muted-foreground: 220 5% 65%;
+      --border: 220 15% 20%;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      --shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.7);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: hsl(var(--background));
+      color: hsl(var(--foreground));
+      line-height: 1.6;
+      min-height: 100vh;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(30, 60, 150, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(30, 60, 150, 0.1) 0%, transparent 20%);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header */
+    header {
+      background: hsla(var(--card), 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid hsl(var(--border));
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 0;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      object-fit: cover;
+      /* Removido o filtro que deixava a imagem 100% branca */
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-text h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      background: linear-gradient(90deg, hsl(var(--foreground)), hsl(var(--accent)));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .logo-text p {
+      color: hsl(var(--muted-foreground));
+      font-size: 0.875rem;
+      margin-top: 0.125rem;
+    }
+
+    .header-buttons {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.625rem 1.25rem;
+      border-radius: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      font-size: 0.875rem;
+      border: 1px solid hsl(var(--border));
+      background: hsla(var(--muted), 0.8);
+      color: hsl(var(--foreground));
+    }
+
+    .btn:hover {
+      background: hsl(var(--primary));
+      color: hsl(var(--foreground));
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: hsl(var(--primary));
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+      color: hsl(var(--foreground));
+      border-color: transparent;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--primary)));
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Main Content */
+    main {
+      padding: 2rem 0;
+    }
+
+    .card {
+      background: linear-gradient(145deg, hsla(var(--card), 0.95), hsla(var(--muted), 0.95));
+      backdrop-filter: blur(12px);
+      border: 1px solid hsl(var(--border));
+      border-radius: 1.5rem;
+      box-shadow: var(--shadow);
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      animation: slideUp 0.5s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)));
+    }
+
+    .card h2 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, hsl(var(--foreground)), hsl(var(--accent)));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .small {
+      color: hsl(var(--muted-foreground));
+      margin-bottom: 2rem;
+      font-size: 1rem;
+      display: block;
+    }
+
+    /* Filtro de Período */
+    .filtro-periodo {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .input-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: hsl(var(--foreground));
+    }
+
+    .input-field {
+      padding: 0.625rem 1rem;
+      border: 1px solid hsl(var(--border));
+      border-radius: 0.75rem;
+      font-size: 0.875rem;
+      background: hsla(var(--muted), 0.8);
+      color: hsl(var(--foreground));
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: hsl(var(--accent));
+      box-shadow: 0 0 0 3px hsl(var(--accent) / 0.2);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 1.75rem;
+      border-radius: 1rem;
+      border: 1px solid hsl(var(--border));
+      background: hsl(var(--muted));
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)));
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .stat-value {
+      font-size: 2.25rem;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+      color: hsl(var(--foreground));
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: hsl(var(--muted-foreground));
+      font-weight: 500;
+    }
+
+    /* Chart Section */
+    .chart-section {
+      margin-top: 3rem;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid hsl(var(--border));
+      color: hsl(var(--foreground));
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, hsl(var(--foreground)), hsl(var(--accent)));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .chart-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 1024px) {
+      .chart-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chart-card {
+      background: linear-gradient(145deg, hsla(var(--card), 0.8), hsla(var(--muted), 0.8));
+      border: 1px solid hsl(var(--border));
+      border-radius: 1.25rem;
+      box-shadow: var(--shadow);
+      padding: 1.75rem;
+      min-height: 400px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .chart-card:hover {
+      box-shadow: var(--shadow-hover);
+      border-color: hsl(var(--accent) / 0.3);
+    }
+
+    .chart-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      color: hsl(var(--foreground));
+    }
+
+    /* Floating Decorations */
+    .floating-decoration {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: -1;
+      background: hsl(var(--primary) / 0.1);
+    }
+
+    .floating-decoration.one {
+      top: 5rem;
+      left: 2.5rem;
+      width: 10rem;
+      height: 10rem;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .floating-decoration.two {
+      bottom: 5rem;
+      right: 2.5rem;
+      width: 12rem;
+      height: 12rem;
+      animation: float 3s ease-in-out infinite;
+      animation-delay: 1s;
+    }
+
+    .floating-decoration.three {
+      top: 50%;
+      right: 20%;
+      width: 8rem;
+      height: 8rem;
+      animation: float 3s ease-in-out infinite;
+      animation-delay: 2s;
+    }
+
+    /* Glow Effect */
+    .glow-effect {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      box-shadow: 0 0 20px hsl(var(--primary) / 0.2);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .chart-card:hover .glow-effect {
+      opacity: 1;
+    }
+
+    /* Animations */
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    @keyframes slideUp {
+      0% {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .logo-text h1 {
+        font-size: 1.5rem;
+      }
+
+      .card {
+        padding: 1.75rem;
+      }
+
+      .card h2 {
+        font-size: 1.75rem;
+      }
+
+      .chart-container {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .header-buttons {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+</style>
+</head>
+<body>
+  <!-- Floating Decorations -->
+  <div class="floating-decoration one"></div>
+  <div class="floating-decoration two"></div>
+  <div class="floating-decoration three"></div>
+
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo-area">
+          <div class="logo-container">
+            <img src="assets/logo-circle.png" alt="Logo Assessoria Rising" class="logo-icon">
+            <div class="logo-text">
+              <h1>Assessoria Rising</h1>
+              <p id="welcome">Carregando...</p>
+            </div>
+          </div>
+        </div>
+        <div class="header-buttons">
+          <button class="btn" id="dashboardBtn">
+            <span>🏠</span>
+            Dashboard
+          </button>
+          <button class="btn" id="logoutBtn">
+            <span>🚪</span>
+            Sair
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <h2>Meu Desempenho</h2>
+      <span class="small">Visualize seu progresso ao longo do tempo</span>
+
+      <div class="filtro-periodo">
+        <label for="periodoSelect" class="input-label">Selecionar Período:</label>
+        <select id="periodoSelect" class="input-field">
+          <option value="todas">Todas as semanas</option>
+        </select>
+        <button id="atualizarBtn" class="btn btn-primary">Atualizar</button>
+      </div>
+
+      <div class="stats-grid" id="statsGrid">
+        <!-- Estatísticas resumidas serão preenchidas aqui -->
+      </div>
+
+      <!-- Seção de Estudos Diários -->
+      <div class="chart-section">
+        <h3 class="section-title">📚 Estudos Diários</h3>
+        
+        <div class="chart-container">
+          <div class="chart-card">
+            <div class="glow-effect"></div>
+            <h3 class="chart-title">Tempo de Estudo por Matéria</h3>
+            <canvas id="materiasChart"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="glow-effect"></div>
+            <h3 class="chart-title">Rendimento por Matéria (%)</h3>
+            <canvas id="rendimentoMateriasChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <div class="chart-card">
+            <div class="glow-effect"></div>
+            <h3 class="chart-title">Distribuição de Tempo por Matéria</h3>
+            <canvas id="distribuicaoTempoChart"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="glow-effect"></div>
+            <h3 class="chart-title">Evolução Semanal por Matéria</h3>
+            <canvas id="evolucaoMateriasChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seção de Simulados -->
+      <div class="chart-section">
+        <h3 class="section-title">📝 Simulados</h3>
+        
+        <div class="chart-container">
+          <div class="chart-card">
+            <div class="glow-effect"></div>
+            <h3 class="chart-title">Acertos em Exatas</h3>
+            <canvas id="acertosExatasChart"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="glow-effect"></div>
+            <h3 class="chart-title">Acertos em Humanas</h3>
+            <canvas id="acertosHumanasChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <div class="chart-card">
+            <div class="glow-effect"></div>
+            <h3 class="chart-title">Acertos em Linguagens</h3>
+            <canvas id="acertosLinguagensChart"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="glow-effect"></div>
+            <h3 class="chart-title">Acertos em Natureza</h3>
+            <canvas id="acertosNaturezaChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <div class="chart-card">
+            <div class="glow-effect"></div>
+            <h3 class="chart-title">Acertos Totais</h3>
+            <canvas id="acertosTotaisChart"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="glow-effect"></div>
+            <div class="filtro-periodo">
+              <label for="simuladoSelect" class="input-label">Selecionar Simulado:</label>
+              <select id="simuladoSelect" class="input-field">
+                <!-- As opções de simulados serão preenchidas via JavaScript -->
+              </select>
+            </div>
+            <h3 class="chart-title">Radar de Competências</h3>
+            <canvas id="radarChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+<script>
+    let user = null;
+    let registros = [];
+    let simulados = [];
+    let charts = {};
+    let registrosFiltrados = [];
+
+    const CORES_MATERIAS = {
+        'Matemática': { bg: 'rgba(59, 130, 246, 0.8)', border: 'rgb(59, 130, 246)' }, // Azul
+        'Português': { bg: 'rgba(239, 68, 68, 0.8)', border: 'rgb(239, 68, 68)' }, // Vermelho
+        'História': { bg: 'rgba(234, 179, 8, 0.8)', border: 'rgb(234, 179, 8)' }, // Amarelo
+        'Geografia': { bg: 'rgba(34, 197, 94, 0.8)', border: 'rgb(34, 197, 94)' }, // Verde
+        'Biologia': { bg: 'rgba(168, 85, 247, 0.8)', border: 'rgb(168, 85, 247)' }, // Roxo
+        'Química': { bg: 'rgba(236, 72, 153, 0.8)', border: 'rgb(236, 72, 153)' }, // Rosa
+        'Física': { bg: 'rgba(20, 184, 166, 0.8)', border: 'rgb(20, 184, 166)' }, // Teal
+        'Filosofia': { bg: 'rgba(251, 146, 60, 0.8)', border: 'rgb(251, 146, 60)' }, // Laranja
+        'Sociologia': { bg: 'rgba(139, 92, 246, 0.8)', border: 'rgb(139, 92, 246)' }, // Indigo
+        'Literatura': { bg: 'rgba(244, 63, 94, 0.8)', border: 'rgb(244, 63, 94)' }, // Rose
+        'Inglês': { bg: 'rgba(14, 165, 233, 0.8)', border: 'rgb(14, 165, 233)' }, // Sky blue
+        'Espanhol': { bg: 'rgba(245, 158, 11, 0.8)', border: 'rgb(245, 158, 11)' }, // Amber
+        'Redação': { bg: 'rgba(99, 102, 241, 0.8)', border: 'rgb(99, 102, 241)' }, // Indigo
+        'Artes': { bg: 'rgba(217, 70, 239, 0.8)', border: 'rgb(217, 70, 239)' }, // Fuchsia
+    };
+
+    function getCorMateria(materia, index) {
+        if (CORES_MATERIAS[materia]) {
+            return CORES_MATERIAS[materia];
+        }
+        // Cores alternativas para matérias não mapeadas
+        const coresAlternativas = [
+            { bg: 'rgba(75, 85, 99, 0.8)', border: 'rgb(75, 85, 99)' },
+            { bg: 'rgba(107, 114, 128, 0.8)', border: 'rgb(107, 114, 128)' },
+            { bg: 'rgba(156, 163, 175, 0.8)', border: 'rgb(156, 163, 175)' }
+        ];
+        return coresAlternativas[index % coresAlternativas.length];
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        // Configurar Chart.js para tema escuro
+        Chart.defaults.color = '#f8fafc';
+        Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.1)';
+        
+        await carregarUser();
+        await carregarRegistros();
+        await carregarSimulados();
+        preencherFiltroSemana();
+        aplicarFiltroSemana();
+        renderizarGraficosSimulados();
+
+        document.getElementById('atualizarBtn').addEventListener('click', () => {
+            aplicarFiltroSemana();
+        });
+
+        document.getElementById('simuladoSelect').addEventListener('change', () => {
+            renderizarRadar();
+        });
+
+        document.getElementById('dashboardBtn').addEventListener('click', () => {
+            window.location.href = 'dashboarddark.html';
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            try {
+                await fetch("/logout", { method: "POST" });
+                window.location.href = "/";
+            } catch (error) {
+                console.error("Erro ao fazer logout:", error);
+            }
+        });
+    });
+
+    async function carregarUser() {
+        try {
+            const res = await fetch("/me");
+            const data = await res.json();
+            if (!data.logged) {
+                window.location.href = "/";
+                return;
+            }
+            user = data.user;
+            document.getElementById("welcome").textContent = `Olá, ${user.username}`;
+        } catch (error) {
+            console.error("Erro ao carregar usuário:", error);
+            document.getElementById("welcome").textContent = "Olá, Estudante ENEM+";
+        }
+    }
+
+    async function carregarRegistros() {
+        try {
+            const res = await fetch("/meus-registros", { credentials: 'same-origin' });
+            const data = await res.json();
+            if (data.success) {
+                registros = data.registros || [];
+            } else {
+                console.error('Erro ao carregar registros:', data.message);
+            }
+        } catch (error) {
+            console.error('Erro ao carregar registros:', error);
+        }
+    }
+
+    async function carregarSimulados() {
+        try {
+            const res = await fetch("/meus-simulados");
+            const data = await res.json();
+            if (data.success) {
+                simulados = data.simulados || [];
+            } else {
+                console.error('Erro ao carregar simulados:', data.message);
+            }
+        } catch (error) {
+            console.error('Erro ao carregar simulados:', error);
+        }
+    }
+
+    function preencherFiltroSemana() {
+        const select = document.getElementById('periodoSelect');
+        const semanas = [...new Set(registros.map(r => r.semana))]
+            .filter(semana => semana !== null && semana !== undefined)
+            .sort((a, b) => a - b);
+        
+        select.innerHTML = '<option value="todas">Todas as semanas</option>';
+        
+        semanas.forEach(semana => {
+            const option = document.createElement('option');
+            option.value = semana;
+            option.textContent = `Semana ${semana}`;
+            select.appendChild(option);
+        });
+    }
+
+    function aplicarFiltroSemana() {
+        const periodoSelect = document.getElementById('periodoSelect');
+        const semanaFiltro = periodoSelect.value;
+
+        if (semanaFiltro === 'todas') {
+            registrosFiltrados = [...registros];
+        } else {
+            registrosFiltrados = registros.filter(r => r.semana == semanaFiltro);
+        }
+
+        atualizarEstatisticas();
+        renderizarGraficosEstudos();
+    }
+
+    function atualizarEstatisticas() {
+        const totalTempo = registrosFiltrados.reduce((sum, r) => sum + (r.tempo_liquido || 0), 0);
+        const totalAcertos = registrosFiltrados.reduce((sum, r) => sum + (r.acertos || 0), 0);
+        const totalQuestoes = registrosFiltrados.reduce((sum, r) => sum + (r.total || 0), 0);
+        const rendimentoTotal = totalQuestoes > 0 ? (totalAcertos / totalQuestoes) * 100 : 0;
+
+        const statsGrid = document.getElementById('statsGrid');
+        statsGrid.innerHTML = `
+            <div class="stat-card">
+                <div class="stat-value">${Math.round(totalTempo)}</div>
+                <div class="stat-label">Tempo Total (min)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">${totalAcertos}</div>
+                <div class="stat-label">Acertos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">${totalQuestoes}</div>
+                <div class="stat-label">Questões Totais</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">${rendimentoTotal.toFixed(1)}%</div>
+                <div class="stat-label">Rendimento</div>
+            </div>
+        `;
+    }
+
+    function renderizarGraficosEstudos() {
+        if (!registrosFiltrados || registrosFiltrados.length === 0) {
+            console.log('Nenhum registro para mostrar nos gráficos de estudos');
+            return;
+        }
+
+        if (charts.materiasChart) charts.materiasChart.destroy();
+        if (charts.rendimentoMateriasChart) charts.rendimentoMateriasChart.destroy();
+        if (charts.distribuicaoTempoChart) charts.distribuicaoTempoChart.destroy();
+        if (charts.evolucaoMateriasChart) charts.evolucaoMateriasChart.destroy();
+
+        renderizarTempoPorMateria();
+        renderizarRendimentoPorMateria();
+        renderizarDistribuicaoTempo();
+        renderizarEvolucaoMaterias();
+    }
+
+    function renderizarGraficosSimulados() {
+        if (!simulados || simulados.length === 0) {
+            console.log('Nenhum simulado para mostrar');
+            return;
+        }
+
+        preencherSeletorSimulados();
+        renderizarAcertosExatas();
+        renderizarAcertosHumanas();
+        renderizarAcertosLinguagens();
+        renderizarAcertosNatureza();
+        renderizarAcertosTotais();
+        renderizarRadar();
+    }
+
+    function preencherSeletorSimulados() {
+        const select = document.getElementById('simuladoSelect');
+        select.innerHTML = '';
+        
+        simulados.forEach((simulado, index) => {
+            const option = document.createElement('option');
+            option.value = index;
+            option.textContent = simulado.nome_simulado || `Simulado ${index + 1}`;
+            select.appendChild(option);
+        });
+    }
+
+    function renderizarAcertosExatas() {
+        const ctx = document.getElementById('acertosExatasChart').getContext('2d');
+        
+        if (charts.acertosExatasChart) {
+            charts.acertosExatasChart.destroy();
+        }
+
+        const simuladosOrdenados = [...simulados].sort((a, b) => new Date(a.data_envio) - new Date(b.data_envio));
+        
+        charts.acertosExatasChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: simuladosOrdenados.map(s => s.nome_simulado || 'Simulado'),
+                datasets: [{
+                    label: 'Acertos em Exatas',
+                    data: simuladosOrdenados.map(s => s.exatas),
+                    backgroundColor: 'rgba(59, 130, 246, 0.8)',
+                    borderColor: 'rgb(59, 130, 246)',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 45,
+                        title: {
+                            display: true,
+                            text: 'Acertos'
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    function renderizarAcertosHumanas() {
+        const ctx = document.getElementById('acertosHumanasChart').getContext('2d');
+        
+        if (charts.acertosHumanasChart) {
+            charts.acertosHumanasChart.destroy();
+        }
+
+        const simuladosOrdenados = [...simulados].sort((a, b) => new Date(a.data_envio) - new Date(b.data_envio));
+        
+        charts.acertosHumanasChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: simuladosOrdenados.map(s => s.nome_simulado || 'Simulado'),
+                datasets: [{
+                    label: 'Acertos em Humanas',
+                    data: simuladosOrdenados.map(s => s.humanas),
+                    backgroundColor: 'rgba(234, 179, 8, 0.8)',
+                    borderColor: 'rgb(234, 179, 8)',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 45,
+                        title: {
+                            display: true,
+                            text: 'Acertos'
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    function renderizarAcertosLinguagens() {
+        const ctx = document.getElementById('acertosLinguagensChart').getContext('2d');
+        
+        if (charts.acertosLinguagensChart) {
+            charts.acertosLinguagensChart.destroy();
+        }
+
+        const simuladosOrdenados = [...simulados].sort((a, b) => new Date(a.data_envio) - new Date(b.data_envio));
+        
+        charts.acertosLinguagensChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: simuladosOrdenados.map(s => s.nome_simulado || 'Simulado'),
+                datasets: [{
+                    label: 'Acertos em Linguagens',
+                    data: simuladosOrdenados.map(s => s.linguagens),
+                    backgroundColor: 'rgba(239, 68, 68, 0.8)',
+                    borderColor: 'rgb(239, 68, 68)',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 45,
+                        title: {
+                            display: true,
+                            text: 'Acertos'
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    function renderizarAcertosNatureza() {
+        const ctx = document.getElementById('acertosNaturezaChart').getContext('2d');
+        
+        if (charts.acertosNaturezaChart) {
+            charts.acertosNaturezaChart.destroy();
+        }
+
+        const simuladosOrdenados = [...simulados].sort((a, b) => new Date(a.data_envio) - new Date(b.data_envio));
+        
+        charts.acertosNaturezaChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: simuladosOrdenados.map(s => s.nome_simulado || 'Simulado'),
+                datasets: [{
+                    label: 'Acertos em Natureza',
+                    data: simuladosOrdenados.map(s => s.natureza),
+                    backgroundColor: 'rgba(34, 197, 94, 0.8)',
+                    borderColor: 'rgb(34, 197, 94)',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 45,
+                        title: {
+                            display: true,
+                            text: 'Acertos'
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    function renderizarAcertosTotais() {
+        const ctx = document.getElementById('acertosTotaisChart').getContext('2d');
+        
+        if (charts.acertosTotaisChart) {
+            charts.acertosTotaisChart.destroy();
+        }
+
+        const simuladosOrdenados = [...simulados].sort((a, b) => new Date(a.data_envio) - new Date(b.data_envio));
+        
+        charts.acertosTotaisChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: simuladosOrdenados.map(s => s.nome_simulado || 'Simulado'),
+                datasets: [{
+                    label: 'Acertos Totais',
+                    data: simuladosOrdenados.map(s => s.linguagens + s.humanas + s.exatas + s.natureza),
+                    backgroundColor: 'rgba(168, 85, 247, 0.8)',
+                    borderColor: 'rgb(168, 85, 247)',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 180,
+                        title: {
+                            display: true,
+                            text: 'Acertos'
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    function renderizarRadar() {
+        if (simulados.length === 0) return;
+        
+        const select = document.getElementById('simuladoSelect');
+        const selectedIndex = parseInt(select.value) || 0;
+        const simuladoSelecionado = simulados[selectedIndex];
+        
+        const ctx = document.getElementById('radarChart').getContext('2d');
+        
+        if (charts.radarChart) {
+            charts.radarChart.destroy();
+        }
+
+        charts.radarChart = new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['Linguagens', 'Humanas', 'Exatas', 'Natureza'],
+                datasets: [{
+                    label: `Desempenho - ${simuladoSelecionado.nome_simulado || 'Simulado'}`,
+                    data: [
+                        simuladoSelecionado.linguagens,
+                        simuladoSelecionado.humanas,
+                        simuladoSelecionado.exatas,
+                        simuladoSelecionado.natureza
+                    ],
+                    backgroundColor: 'rgba(99, 102, 241, 0.2)',
+                    borderColor: 'rgb(99, 102, 241)',
+                    borderWidth: 2,
+                    pointBackgroundColor: 'rgb(99, 102, 241)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(99, 102, 241)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 45,
+                        ticks: {
+                            stepSize: 5
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    function renderizarTempoPorMateria() {
+        const materias = {};
+        
+        registrosFiltrados.forEach(registro => {
+            const materia = registro.materia;
+            const tempo = registro.tempo_liquido || 0;
+            
+            if (!materias[materia]) {
+                materias[materia] = 0;
+            }
+            materias[materia] += tempo;
+        });
+
+        const ctx = document.getElementById('materiasChart').getContext('2d');
+        
+        if (charts.materiasChart) {
+            charts.materiasChart.destroy();
+        }
+
+        const labels = Object.keys(materias);
+        const colors = labels.map((label, i) => getCorMateria(label, i).bg);
+        const borderColors = labels.map((label, i) => getCorMateria(label, i).border);
+
+        charts.materiasChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Tempo Total (minutos)',
+                    data: Object.values(materias),
+                    backgroundColor: colors,
+                    borderColor: borderColors,
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Tempo (minutos)'
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    function renderizarRendimentoPorMateria() {
+        const rendimentos = {};
+        const contagens = {};
+        
+        registrosFiltrados.forEach(registro => {
+            const materia = registro.materia;
+            const rendimento = registro.rendimento || 0;
+            
+            if (!rendimentos[materia]) {
+                rendimentos[materia] = 0;
+                contagens[materia] = 0;
+            }
+            rendimentos[materia] += rendimento;
+            contagens[materia]++;
+        });
+
+        Object.keys(rendimentos).forEach(materia => {
+            rendimentos[materia] = rendimentos[materia] / contagens[materia];
+        });
+
+        const ctx = document.getElementById('rendimentoMateriasChart').getContext('2d');
+        
+        if (charts.rendimentoMateriasChart) {
+            charts.rendimentoMateriasChart.destroy();
+        }
+
+        const labels = Object.keys(rendimentos);
+        const colors = labels.map((label, i) => getCorMateria(label, i).bg);
+        const borderColors = labels.map((label, i) => getCorMateria(label, i).border);
+
+        charts.rendimentoMateriasChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Rendimento Médio (%)',
+                    data: Object.values(rendimentos),
+                    backgroundColor: colors,
+                    borderColor: borderColors,
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: 'Rendimento (%)'
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    function renderizarDistribuicaoTempo() {
+        const materias = {};
+        
+        registrosFiltrados.forEach(registro => {
+            const materia = registro.materia;
+            const tempo = registro.tempo_liquido || 0;
+            
+            if (!materias[materia]) {
+                materias[materia] = 0;
+            }
+            materias[materia] += tempo;
+        });
+
+        const ctx = document.getElementById('distribuicaoTempoChart').getContext('2d');
+        
+        if (charts.distribuicaoTempoChart) {
+            charts.distribuicaoTempoChart.destroy();
+        }
+
+        const labels = Object.keys(materias);
+        const colors = labels.map((label, i) => getCorMateria(label, i).bg);
+        const borderColors = labels.map((label, i) => getCorMateria(label, i).border);
+
+        charts.distribuicaoTempoChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: Object.values(materias),
+                    backgroundColor: colors,
+                    borderColor: borderColors,
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                    }
+                }
+            }
+        });
+    }
+
+    function renderizarEvolucaoMaterias() {
+        const semanas = [...new Set(registrosFiltrados.map(r => r.semana))].sort((a, b) => a - b);
+        const materias = [...new Set(registrosFiltrados.map(r => r.materia))];
+        
+        const datasets = materias.map((materia, index) => {
+            const data = semanas.map(semana => {
+                const registrosSemana = registrosFiltrados.filter(r => r.semana === semana && r.materia === materia);
+                return registrosSemana.reduce((sum, r) => sum + (r.tempo_liquido || 0), 0);
+            });
+            
+            const cor = getCorMateria(materia, index);
+            return {
+                label: materia,
+                data: data,
+                borderColor: cor.border,
+                backgroundColor: cor.bg,
+                tension: 0.3,
+                borderWidth: 2,
+                fill: false
+            };
+        });
+
+        const ctx = document.getElementById('evolucaoMateriasChart').getContext('2d');
+        
+        if (charts.evolucaoMateriasChart) {
+            charts.evolucaoMateriasChart.destroy();
+        }
+
+        charts.evolucaoMateriasChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: semanas.map(s => `Semana ${s}`),
+                datasets: datasets
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Tempo (minutos)'
+                        }
+                    }
+                }
+            }
+        });
+    }
+</script>
+</body>
+</html>

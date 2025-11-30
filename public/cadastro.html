@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro — Rising | Assessoria ENEM</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #0a0b0c;
+      --accent-cream: #ece9df;
+      --muted: #a0a0a0;
+      --radius: 14px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(236, 233, 223, 0.08) 0%, transparent 50%),
+        linear-gradient(rgba(10,11,12,0.5), rgba(10,11,12,0.5)),
+        url("https://hebbkx1anhila5yf.public.blob.vercel-storage.com/bg-pattern-XZE6NKypcVJKZLU8hYLC0QJl6Nrvgx.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+      color: var(--accent-cream);
+    }
+
+    .signup-container {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      backdrop-filter: blur(12px);
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      padding: 48px 36px;
+      width: 100%;
+      max-width: 440px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .signup-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    }
+
+    .signup-container:hover {
+      box-shadow: 
+        0 12px 48px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .logo {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo img {
+      width: 65%;
+      height: auto;
+      display: block;
+    }
+
+    h2 {
+      text-align: center;
+      color: var(--accent-cream);
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 36px;
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    label {
+      display: block;
+      color: var(--accent-cream);
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .input-group {
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04);
+      color: var(--accent-cream);
+      font-size: 15px;
+      outline: none;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    input:focus {
+      border-color: rgba(236, 233, 223, 0.3);
+      background: rgba(255,255,255,0.06);
+      box-shadow: 0 0 0 3px rgba(236, 233, 223, 0.08);
+    }
+
+    input::placeholder {
+      color: rgba(255,255,255,0.35);
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 600;
+      font-size: 16px;
+      background: var(--accent-cream);
+      color: #0a0b0c;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      margin-top: 12px;
+      font-family: 'Poppins', sans-serif;
+      position: relative;
+      overflow: hidden;
+    }
+
+    button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.1);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    button:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    #msg {
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 14px;
+      display: none;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #msg.show {
+      display: block;
+    }
+
+    #msg.error {
+      background: rgba(220, 38, 38, 0.12);
+      color: #ffbdbd;
+      border: 1px solid rgba(220, 38, 38, 0.25);
+    }
+
+    #msg.success {
+      background: rgba(34, 197, 94, 0.12);
+      color: #bbf7d0;
+      border: 1px solid rgba(34, 197, 94, 0.25);
+    }
+
+    .divider {
+      margin: 32px 0 24px;
+      text-align: center;
+      position: relative;
+    }
+
+    .divider::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .divider span {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 0 16px;
+      color: var(--muted);
+      font-size: 13px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .login-link a {
+      color: var(--accent-cream);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .login-link a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-cream);
+      transition: width 0.3s ease;
+    }
+
+    .login-link a:hover {
+      color: #fff;
+    }
+
+    .login-link a:hover::after {
+      width: 100%;
+    }
+
+    @media (max-width: 480px) {
+      .signup-container {
+        padding: 40px 28px;
+      }
+      h2 {
+        font-size: 28px;
+      }
+      .subtitle {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-container">
+    <div class="logo">
+      <img src="assets/logo-circle.png" alt="Logo Rising">
+    </div>
+
+    <h2>Criar Conta</h2>
+    <p class="subtitle">Preencha os dados abaixo para começar sua jornada</p>
+
+    <div class="input-group">
+      <label for="name">Nome Completo</label>
+      <input type="text" id="name" placeholder="Digite seu nome completo" autocomplete="name">
+    </div>
+
+    <div class="input-group">
+      <label for="email">E-mail</label>
+      <input type="email" id="email" placeholder="seu@email.com" autocomplete="email">
+    </div>
+
+    <div class="input-group">
+      <label for="username">Usuário</label>
+      <input type="text" id="username" placeholder="Escolha um nome de usuário" autocomplete="username">
+    </div>
+
+    <div class="input-group">
+      <label for="password">Senha</label>
+      <input type="password" id="password" placeholder="Crie uma senha forte" autocomplete="new-password">
+    </div>
+
+    <div class="input-group">
+      <label for="confirmPassword">Confirmar Senha</label>
+      <input type="password" id="confirmPassword" placeholder="Confirme sua senha" autocomplete="new-password">
+    </div>
+
+    <button id="signupBtn">Criar Conta</button>
+
+    <p id="msg"></p>
+
+    <div class="divider">
+      <span>ou</span>
+    </div>
+
+    <div class="login-link">
+      Já tem uma conta? <a href="index.html">Faça login</a>
+    </div>
+  </div>
+
+<script>
+  const signupBtn = document.getElementById('signupBtn');
+  const msg = document.getElementById('msg');
+
+  async function handleRegistration() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+
+    msg.classList.remove('show', 'error', 'success');
+
+    // Validações
+    if (!name || !email || !username || !password || !confirmPassword) {
+      showMessage('Por favor, preencha todos os campos.', 'error');
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      showMessage('As senhas não coincidem.', 'error');
+      return;
+    }
+
+    if (password.length < 6) {
+      showMessage('A senha deve ter pelo menos 6 caracteres.', 'error');
+      return;
+    }
+
+    if (!validateEmail(email)) {
+      showMessage('Por favor, insira um e-mail válido.', 'error');
+      return;
+    }
+
+    // Desabilitar botão para evitar múltiplos cliques
+    signupBtn.disabled = true;
+    signupBtn.textContent = 'Enviando...';
+
+    try {
+      console.log('Enviando dados para o servidor...', { name, email, username, password: '***' });
+      
+      const response = await fetch('/test-registration', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          username: username,
+          password: password
+        })
+      });
+
+      console.log('Resposta recebida, status:', response.status);
+      
+      const data = await response.json();
+      console.log('Dados da resposta:', data);
+      
+      if (data.success) {
+        showMessage(data.message, 'success');
+        
+        // Limpar formulário
+        document.getElementById('name').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('username').value = '';
+        document.getElementById('password').value = '';
+        document.getElementById('confirmPassword').value = '';
+      } else {
+        showMessage(data.message, 'error');
+      }
+    } catch (error) {
+      console.error('Erro na requisição:', error);
+      showMessage('Erro de conexão. Verifique o console para mais detalhes.', 'error');
+    } finally {
+      signupBtn.disabled = false;
+      signupBtn.textContent = 'Criar Conta';
+    }
+  }
+
+  function showMessage(text, type) {
+    msg.textContent = text;
+    msg.classList.add('show', type);
+    
+    // Auto-esconder mensagens de sucesso após 5 segundos
+    if (type === 'success') {
+      setTimeout(() => {
+        msg.classList.remove('show');
+      }, 5000);
+    }
+  }
+
+  function validateEmail(email) {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
+  }
+
+  // Event listeners
+  signupBtn.addEventListener('click', handleRegistration);
+
+  // Enter key support
+  document.querySelectorAll('input').forEach(input => {
+    input.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        handleRegistration();
+      }
+    });
+  });
+
+  // Log para debug
+  console.log('Página de cadastro carregada');
+</script>
+</body>
+</html>

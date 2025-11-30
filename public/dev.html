@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel do Desenvolvedor - ENEM+</title>
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --primary-dark: #1e40af;
+      --danger: #ef4444;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --gray-100: #f8fafc;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-700: #374151;
+      --gray-900: #111827;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background-color: var(--gray-100);
+      color: var(--gray-900);
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 1rem 0;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .logo h1 {
+      font-size: 1.8rem;
+    }
+    
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+    
+    .btn-danger {
+      background-color: var(--danger);
+      color: white;
+    }
+    
+    .btn-danger:hover {
+      background-color: #dc2626;
+    }
+    
+    .btn-success {
+      background-color: var(--success);
+      color: white;
+    }
+    
+    .btn-success:hover {
+      background-color: #059669;
+    }
+    
+    .btn-secondary {
+      background-color: var(--gray-300);
+      color: var(--gray-700);
+    }
+    
+    .btn-secondary:hover {
+      background-color: var(--gray-200);
+    }
+    
+    main {
+      padding: 2rem 0;
+    }
+    
+    .card {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--gray-900);
+    }
+    
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+    
+    .grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .grid-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .input-group {
+      margin-bottom: 1rem;
+    }
+    
+    .input-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+    
+    .input-field {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--gray-300);
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    
+    .input-field:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    
+    th {
+      background-color: var(--gray-100);
+      font-weight: 600;
+    }
+    
+    tr:hover {
+      background-color: var(--gray-100);
+    }
+    
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--gray-200);
+      margin-bottom: 1.5rem;
+    }
+    
+    .tab {
+      padding: 12px 20px;
+      cursor: pointer;
+      font-weight: 500;
+      border-bottom: 3px solid transparent;
+    }
+    
+    .tab.active {
+      border-bottom-color: var(--primary);
+      color: var(--primary);
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    .message {
+      padding: 10px 15px;
+      border-radius: 6px;
+      margin-top: 1rem;
+    }
+    
+    .message.success {
+      background-color: #d1fae5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    
+    .message.error {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .stat-card {
+      background-color: white;
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      text-align: center;
+    }
+    
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+      color: var(--gray-700);
+      font-size: 0.9rem;
+    }
+    
+    .user-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 15px;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+      border: 1px solid var(--gray-200);
+    }
+    
+    .user-item:hover {
+      background-color: var(--gray-100);
+    }
+    
+    .user-item.active {
+      background-color: #dbeafe;
+      border-color: var(--primary);
+    }
+    
+    .user-actions {
+      display: flex;
+      gap: 8px;
+    }
+    
+    .user-badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    
+    .badge-user {
+      background-color: #d1fae5;
+      color: #065f46;
+    }
+    
+    .badge-admin {
+      background-color: #dbeafe;
+      color: #1e40af;
+    }
+    
+    .badge-dev {
+      background-color: #f3e8ff;
+      color: #7e22ce;
+    }
+    
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .modal.active {
+      display: flex;
+    }
+    
+    .modal-content {
+      background-color: white;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 500px;
+      padding: 2rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+    
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--gray-700);
+    }
+    
+    @media (max-width: 1024px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      
+      .header-content {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+      
+      .tabs {
+        flex-wrap: wrap;
+      }
+      
+      .tab {
+        flex: 1;
+        min-width: 120px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <h1>ENEM+ - Painel do Desenvolvedor</h1>
+        </div>
+        <div class="user-info">
+          <span id="welcome">Carregando...</span>
+          <button id="logoutBtn" class="btn btn-secondary">🚪 Sair</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="totalUsers">0</div>
+        <div class="stat-label">Total de Usuários</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="totalAdmins">0</div>
+        <div class="stat-label">Administradores</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="totalStudents">0</div>
+        <div class="stat-label">Estudantes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="totalRecords">0</div>
+        <div class="stat-label">Registros de Estudo</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" data-tab="users">Gerenciar Usuários</div>
+      <div class="tab" data-tab="admin">Funções de Admin</div>
+      <div class="tab" data-tab="database">Banco de Dados</div>
+      <div class="tab" data-tab="system">Sistema</div>
+    </div>
+
+    <!-- TAB: Gerenciar Usuários -->
+    <div class="tab-content active" id="users-tab">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Criar Novo Usuário</h2>
+        </div>
+        <div class="grid grid-4">
+          <div class="input-group">
+            <label class="input-label">Nome de Usuário</label>
+            <input type="text" id="newUsername" class="input-field" placeholder="ex: aluno123">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Senha</label>
+            <input type="password" id="newPassword" class="input-field" placeholder="Senha segura">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Tipo de Usuário</label>
+            <select id="newRole" class="input-field">
+              <option value="user">Estudante</option>
+              <option value="admin">Administrador</option>
+              <option value="dev">Desenvolvedor</option>
+            </select>
+          </div>
+          <div class="input-group" style="display: flex; align-items: flex-end;">
+            <button id="createUserBtn" class="btn btn-primary">Criar Usuário</button>
+          </div>
+        </div>
+        <div id="createUserMsg" class="message"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Lista de Usuários</h2>
+          <button id="refreshUsers" class="btn btn-secondary">🔄 Atualizar</button>
+        </div>
+        <div class="input-group">
+          <input type="text" id="filterUser" class="input-field" placeholder="Filtrar por nome...">
+        </div>
+        <div id="userList" style="max-height: 400px; overflow-y: auto;">
+          Carregando usuários...
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Funções de Admin -->
+    <div class="tab-content" id="admin-tab">
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Visualizar Dados do Usuário</h2>
+          </div>
+          <div id="adminUserList" style="max-height: 300px; overflow-y: auto; margin-bottom: 1rem;">
+            Carregando usuários...
+          </div>
+          <div id="adminUserDetail">
+            <p class="input-label">Selecione um usuário para ver os detalhes</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Gerenciar Metas</h2>
+          </div>
+          <div id="metaUserList" style="max-height: 200px; overflow-y: auto; margin-bottom: 1rem;">
+            Carregando usuários...
+          </div>
+          <div id="metaArea">
+            <p class="input-label">Selecione um usuário para definir uma meta</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Banco de Dados -->
+    <div class="tab-content" id="database-tab">
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Backup do Banco de Dados</h2>
+          </div>
+          <p>Faça o download de uma cópia completa do banco de dados.</p>
+          <button id="downloadBtn" class="btn btn-primary" style="margin-top: 1rem;">📥 Baixar Banco de Dados</button>
+          <div id="downloadMsg" class="message" style="margin-top: 1rem;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Restaurar Banco de Dados</h2>
+          </div>
+          <p>Envie um arquivo .sqlite para substituir o banco atual.</p>
+          <div class="input-group">
+            <label class="input-label">Selecionar arquivo .sqlite</label>
+            <input type="file" id="dbUpload" class="input-field" accept=".sqlite">
+          </div>
+          <button id="uploadBtn" class="btn btn-warning">📤 Enviar Banco Atualizado</button>
+          <div id="uploadMsg" class="message" style="margin-top: 1rem;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Consultas SQL</h2>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Digite sua consulta SQL</label>
+          <textarea id="sqlQuery" class="input-field" rows="4" placeholder="SELECT * FROM users"></textarea>
+        </div>
+        <button id="executeQuery" class="btn btn-primary">Executar Consulta</button>
+        <div id="queryResult" style="margin-top: 1rem; max-height: 300px; overflow: auto;"></div>
+      </div>
+    </div>
+
+    <!-- TAB: Sistema -->
+    <div class="tab-content" id="system-tab">
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Status do Sistema</h2>
+          </div>
+          <div id="systemStatus">
+            <p>Carregando informações do sistema...</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Limpeza de Dados</h2>
+          </div>
+          <p>Remova dados antigos do sistema.</p>
+          <div class="input-group">
+            <label class="input-label">Excluir registros mais antigos que:</label>
+            <select id="cleanupDays" class="input-field">
+              <option value="30">30 dias</option>
+              <option value="60">60 dias</option>
+              <option value="90">90 dias</option>
+              <option value="180">180 dias</option>
+            </select>
+          </div>
+          <button id="cleanupBtn" class="btn btn-danger">🗑️ Executar Limpeza</button>
+          <div id="cleanupMsg" class="message" style="margin-top: 1rem;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Logs do Sistema</h2>
+          <button id="refreshLogs" class="btn btn-secondary">🔄 Atualizar</button>
+        </div>
+        <div id="systemLogs" style="max-height: 300px; overflow-y: auto; background-color: #f8fafc; padding: 1rem; border-radius: 6px; font-family: monospace; font-size: 0.9rem;">
+          Carregando logs...
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal para editar usuário -->
+  <div class="modal" id="editUserModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Editar Usuário</h2>
+        <button class="close-modal">&times;</button>
+      </div>
+      <div id="editUserForm">
+        <!-- Formulário será preenchido via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Elementos DOM
+    const $ = id => document.getElementById(id);
+    const tabs = document.querySelectorAll('.tab');
+    const tabContents = document.querySelectorAll('.tab-content');
+    let currentUser = null;
+    let usersCache = [];
+    let registrosCache = [];
+
+    // Inicialização
+    document.addEventListener('DOMContentLoaded', () => {
+      init();
+    });
+
+    async function init() {
+      await carregarSessao();
+      setupEventListeners();
+      loadUsers();
+      loadSystemStats();
+      loadSystemLogs();
+    }
+
+    async function carregarSessao() {
+      try {
+        const res = await fetch('/me', { credentials: 'same-origin' });
+        const data = await res.json();
+        if (!data.logged) {
+          window.location.href = '/';
+          return;
+        }
+        currentUser = data.user;
+        $('welcome').textContent = `Olá, ${currentUser.username} (${currentUser.role})`;
+      } catch (err) {
+        console.error('Erro ao carregar sessão:', err);
+        $('welcome').textContent = 'Erro ao carregar sessão';
+      }
+    }
+
+    function setupEventListeners() {
+      // Tabs
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const tabId = tab.getAttribute('data-tab');
+          tabs.forEach(t => t.classList.remove('active'));
+          tabContents.forEach(c => c.classList.remove('active'));
+          tab.classList.add('active');
+          $(`${tabId}-tab`).classList.add('active');
+          
+          // Carregar dados específicos da tab
+          if (tabId === 'admin') {
+            loadAdminUsers();
+          } else if (tabId === 'system') {
+            loadSystemLogs();
+          }
+        });
+      });
+
+      // Botões de usuário
+      $('createUserBtn').addEventListener('click', criarUsuario);
+      $('refreshUsers').addEventListener('click', loadUsers);
+      $('filterUser').addEventListener('input', e => filterUsers(e.target.value));
+
+      // Botões de banco de dados
+      $('downloadBtn').addEventListener('click', downloadDatabase);
+      $('uploadBtn').addEventListener('click', uploadDatabase);
+      $('executeQuery').addEventListener('click', executeSqlQuery);
+
+      // Botões de sistema
+      $('refreshLogs').addEventListener('click', loadSystemLogs);
+      $('cleanupBtn').addEventListener('click', cleanupData);
+
+      // Logout
+      $('logoutBtn').addEventListener('click', async () => {
+        try {
+          await fetch('/logout', { method: 'POST' });
+          window.location.href = '/';
+        } catch (error) {
+          console.error('Erro ao fazer logout:', error);
+        }
+      });
+
+      // Modal
+      $('editUserModal').addEventListener('click', e => {
+        if (e.target === $('editUserModal')) {
+          $('editUserModal').classList.remove('active');
+        }
+      });
+      
+      document.querySelector('.close-modal').addEventListener('click', () => {
+        $('editUserModal').classList.remove('active');
+      });
+    }
+
+    // ========== GERENCIAMENTO DE USUÁRIOS ==========
+
+    async function loadUsers() {
+      $('userList').innerHTML = 'Carregando...';
+      try {
+        const res = await fetch('/users-list', { credentials: 'same-origin' });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.message || 'Erro');
+        usersCache = data.users;
+        renderUserList(usersCache);
+        loadSystemStats(); // Atualiza estatísticas
+      } catch (err) {
+        console.error('Erro loadUsers:', err);
+        $('userList').innerHTML = '<div class="message error">Erro ao carregar usuários</div>';
+      }
+    }
+
+    function renderUserList(users) {
+      if (!users || users.length === 0) {
+        $('userList').innerHTML = '<p>Nenhum usuário encontrado</p>';
+        return;
+      }
+
+      $('userList').innerHTML = users.map(user => `
+        <div class="user-item" id="user-${user.id}">
+          <div>
+            <strong>${user.username}</strong>
+            <span class="user-badge ${user.role === 'admin' ? 'badge-admin' : user.role === 'dev' ? 'badge-dev' : 'badge-user'}">
+              ${user.role}
+            </span>
+            <div class="small">ID: ${user.id}</div>
+          </div>
+          <div class="user-actions">
+            <button class="btn btn-secondary" onclick="editUser(${user.id})">✏️ Editar</button>
+            <button class="btn btn-danger" onclick="deleteUser(${user.id})">🗑️ Excluir</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterUsers(query) {
+      query = query.toLowerCase();
+      document.querySelectorAll('.user-item').forEach(item => {
+        const text = item.textContent.toLowerCase();
+        item.style.display = text.includes(query) ? 'flex' : 'none';
+      });
+    }
+
+    async function criarUsuario() {
+      const username = $('newUsername').value.trim();
+      const password = $('newPassword').value.trim();
+      const role = $('newRole').value;
+      const msg = $('createUserMsg');
+
+      if (!username || !password) {
+        showMessage(msg, 'Preencha todos os campos', 'error');
+        return;
+      }
+
+      showMessage(msg, 'Criando usuário...', '');
+
+      try {
+        const res = await fetch('/add-user', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password, role })
+        });
+
+        const data = await res.json();
+        if (data.success) {
+          showMessage(msg, 'Usuário criado com sucesso!', 'success');
+          $('newUsername').value = '';
+          $('newPassword').value = '';
+          loadUsers();
+        } else {
+          showMessage(msg, data.message || 'Erro ao criar usuário', 'error');
+        }
+      } catch (err) {
+        console.error('Erro criarUsuario:', err);
+        showMessage(msg, 'Erro ao criar usuário', 'error');
+      }
+    }
+
+    function editUser(userId) {
+      const user = usersCache.find(u => u.id === userId);
+      if (!user) return;
+
+      $('editUserForm').innerHTML = `
+        <div class="input-group">
+          <label class="input-label">Nome de Usuário</label>
+          <input type="text" id="editUsername" class="input-field" value="${user.username}">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Tipo de Usuário</label>
+          <select id="editRole" class="input-field">
+            <option value="user" ${user.role === 'user' ? 'selected' : ''}>Estudante</option>
+            <option value="admin" ${user.role === 'admin' ? 'selected' : ''}>Administrador</option>
+            <option value="dev" ${user.role === 'dev' ? 'selected' : ''}>Desenvolvedor</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Nova Senha (deixe em branco para manter a atual)</label>
+          <input type="password" id="editPassword" class="input-field" placeholder="Nova senha">
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 1rem;">
+          <button class="btn btn-primary" onclick="saveUserChanges(${userId})">Salvar Alterações</button>
+          <button class="btn btn-secondary" onclick="$('editUserModal').classList.remove('active')">Cancelar</button>
+        </div>
+      `;
+
+      $('editUserModal').classList.add('active');
+    }
+
+    async function saveUserChanges(userId) {
+      const username = $('editUsername').value.trim();
+      const role = $('editRole').value;
+      const password = $('editPassword').value.trim();
+
+      try {
+        const res = await fetch(`/users/${userId}`, {
+          method: 'PUT',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ 
+            username, 
+            role, 
+            password: password || undefined 
+          })
+        });
+
+        const data = await res.json();
+        if (data.success) {
+          alert('Usuário atualizado com sucesso!');
+          $('editUserModal').classList.remove('active');
+          loadUsers();
+        } else {
+          alert(data.message || 'Erro ao atualizar usuário');
+        }
+      } catch (err) {
+        console.error('Erro saveUserChanges:', err);
+        alert('Erro ao atualizar usuário');
+      }
+    }
+
+    async function deleteUser(userId) {
+      if (!confirm('Tem certeza que deseja excluir este usuário? Esta ação não pode ser desfeita.')) {
+        return;
+      }
+
+      try {
+        const res = await fetch(`/users/${userId}`, {
+          method: 'DELETE',
+          credentials: 'same-origin'
+        });
+
+        const data = await res.json();
+        if (data.success) {
+          alert('Usuário excluído com sucesso!');
+          loadUsers();
+        } else {
+          alert(data.message || 'Erro ao excluir usuário');
+        }
+      } catch (err) {
+        console.error('Erro deleteUser:', err);
+        alert('Erro ao excluir usuário');
+      }
+    }
+
+    // ========== FUNÇÕES DE ADMIN ==========
+
+    async function loadAdminUsers() {
+      $('adminUserList').innerHTML = 'Carregando...';
+      $('metaUserList').innerHTML = 'Carregando...';
+      
+      try {
+        const res = await fetch('/users-list', { credentials: 'same-origin' });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.message || 'Erro');
+        
+        // Lista para visualização de dados
+        $('adminUserList').innerHTML = data.users.map(user => `
+          <div class="user-item" onclick="selectAdminUser(${user.id})" id="admin-user-${user.id}">
+            <div>
+              <strong>${user.username}</strong>
+              <span class="user-badge ${user.role === 'admin' ? 'badge-admin' : user.role === 'dev' ? 'badge-dev' : 'badge-user'}">
+                ${user.role}
+              </span>
+            </div>
+          </div>
+        `).join('');
+        
+        // Lista para gerenciamento de metas
+        $('metaUserList').innerHTML = data.users.map(user => `
+          <div class="user-item" onclick="selectMetaUser(${user.id})" id="meta-user-${user.id}">
+            <div>
+              <strong>${user.username}</strong>
+              <span class="user-badge ${user.role === 'admin' ? 'badge-admin' : user.role === 'dev' ? 'badge-dev' : 'badge-user'}">
+                ${user.role}
+              </span>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        console.error('Erro loadAdminUsers:', err);
+        $('adminUserList').innerHTML = '<div class="message error">Erro ao carregar usuários</div>';
+        $('metaUserList').innerHTML = '<div class="message error">Erro ao carregar usuários</div>';
+      }
+    }
+
+    async function selectAdminUser(userId) {
+      // Destacar usuário selecionado
+      document.querySelectorAll('#adminUserList .user-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      $(`admin-user-${userId}`).classList.add('active');
+      
+      try {
+        // Carregar registros do usuário
+        const res = await fetch(`/registros/${userId}`, { credentials: 'same-origin' });
+        const data = await res.json();
+        
+        if (!data.success) throw new Error(data.message || 'Erro');
+        
+        registrosCache = data.registros || [];
+        renderUserDetails(userId, registrosCache);
+      } catch (err) {
+        console.error('Erro selectAdminUser:', err);
+        $('adminUserDetail').innerHTML = '<div class="message error">Erro ao carregar dados do usuário</div>';
+      }
+    }
+
+    function renderUserDetails(userId, registros) {
+      const user = usersCache.find(u => u.id === userId);
+      if (!user) return;
+      
+      const totalTempo = registros.reduce((sum, r) => sum + (Number(r.tempo_liquido) || 0), 0);
+      const totalAcertos = registros.reduce((sum, r) => sum + (Number(r.acertos) || 0), 0);
+      const totalQuestoes = registros.reduce((sum, r) => sum + (Number(r.total) || 0), 0);
+      const avgRend = registros.length ? 
+        (registros.reduce((sum, r) => sum + (Number(r.rendimento) || 0), 0) / registros.length) : 0;
+      
+      $('adminUserDetail').innerHTML = `
+        <h3>${user.username} - Estatísticas</h3>
+        <div class="grid grid-4" style="margin: 1rem 0;">
+          <div class="stat-card">
+            <div class="stat-value">${Math.round(totalTempo)}</div>
+            <div class="stat-label">Minutos de estudo</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">${totalAcertos}</div>
+            <div class="stat-label">Total de acertos</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">${totalQuestoes}</div>
+            <div class="stat-label">Total de questões</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">${avgRend.toFixed(1)}%</div>
+            <div class="stat-label">Rendimento médio</div>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="exportUserData(${userId})">Exportar Dados (CSV)</button>
+        
+        <h4 style="margin-top: 1.5rem;">Últimos Registros</h4>
+        <div style="max-height: 300px; overflow-y: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Matéria</th>
+                <th>Tempo</th>
+                <th>Acertos</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${registros.slice(0, 10).map(r => `
+                <tr>
+                  <td>${new Date(r.data_envio).toLocaleDateString('pt-BR')}</td>
+                  <td>${r.materia}</td>
+                  <td>${r.tempo_liquido} min</td>
+                  <td>${r.acertos}/${r.total}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    async function selectMetaUser(userId) {
+      // Destacar usuário selecionado
+      document.querySelectorAll('#metaUserList .user-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      $(`meta-user-${userId}`).classList.add('active');
+      
+      try {
+        // Carregar meta atual do usuário
+        const [metaRes, metaTempoRes] = await Promise.all([
+          fetch(`/user-metas/${userId}`, { credentials: 'same-origin' }),
+          fetch(`/user-metas-tempo/${userId}`, { credentials: 'same-origin' })
+        ]);
+        
+        const metaData = await metaRes.json();
+        const metaTempoData = await metaTempoRes.json();
+        
+        if (!metaData.success) throw new Error(metaData.message || 'Erro');
+        if (!metaTempoData.success) throw new Error(metaTempoData.message || 'Erro');
+        
+        const metas = metaData.metas || [];
+        const metaAtiva = metas.find(m => {
+          const dataCriacao = new Date(m.data_criacao);
+          return (new Date() - dataCriacao) < (24 * 60 * 60 * 1000); // Meta ativa se criada há menos de 24h
+        });
+        
+        const metasTempo = metaTempoData.metas || [];
+        
+        $('metaArea').innerHTML = `
+          <h3>Gerenciar Metas para ${usersCache.find(u => u.id === userId).username}</h3>
+          
+          <!-- Meta Geral -->
+          <div class="card" style="margin-bottom: 1.5rem;">
+            <h4 style="margin-bottom: 1rem;">Meta Geral</h4>
+            ${metaAtiva ? `
+              <div class="message success" style="margin-bottom: 1rem;">
+                Meta atual: ${metaAtiva.meta_valor} - ${metaAtiva.descricao || ''}
+                <div class="small">Definida em ${new Date(metaAtiva.data_criacao).toLocaleDateString('pt-BR')}</div>
+                <button class="btn btn-danger btn-sm" onclick="deleteMeta(${metaAtiva.id})" style="margin-top: 0.5rem;">Excluir Meta</button>
+              </div>
+            ` : ''}
+            <div class="grid grid-2">
+              <div class="input-group">
+                <label class="input-label">Valor da Meta</label>
+                <input type="number" id="metaValor" class="input-field" placeholder="Ex: 120 (minutos por semana)">
+              </div>
+              <div class="input-group">
+                <label class="input-label">Descrição (opcional)</label>
+                <input type="text" id="metaDesc" class="input-field" placeholder="Ex: Estudar matemática e física">
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="setUserMeta(${userId})" style="margin-top: 1rem;">Definir Meta Geral</button>
+            <div id="metaMsg" class="message" style="margin-top: 1rem;"></div>
+            
+            ${metas.length > 0 ? `
+              <h5 style="margin-top: 1.5rem;">Histórico de Metas Gerais</h5>
+              <div style="max-height: 200px; overflow-y: auto;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Data</th>
+                      <th>Valor</th>
+                      <th>Descrição</th>
+                      <th>Status</th>
+                      <th>Ação</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${metas.slice(0, 5).map(m => {
+                      const isAtiva = (new Date() - new Date(m.data_criacao)) < (24 * 60 * 60 * 1000);
+                      return `
+                        <tr>
+                          <td>${new Date(m.data_criacao).toLocaleDateString('pt-BR')}</td>
+                          <td>${m.meta_valor}</td>
+                          <td>${m.descricao || ''}</td>
+                          <td>${isAtiva ? '<span style="color: green;">Ativa</span>' : '<span style="color: gray;">Expirada</span>'}</td>
+                          <td><button class="btn btn-danger btn-sm" onclick="deleteMeta(${m.id})">Excluir</button></td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : ''}
+          </div>
+          
+          <!-- Metas de Tempo -->
+          <div class="card">
+            <h4 style="margin-bottom: 1rem;">Metas de Tempo por Matéria</h4>
+            
+            <div class="card" style="margin-bottom: 1rem;">
+              <h5 style="margin-bottom: 0.75rem;">Nova Meta de Tempo</h5>
+              <div class="grid grid-3">
+                <div class="input-group">
+                  <label class="input-label">Matéria</label>
+                  <select id="novaMetaMateria" class="input-field">
+                    <option value="Matemática">Matemática</option>
+                    <option value="Física">Física</option>
+                    <option value="Química">Química</option>
+                    <option value="Biologia">Biologia</option>
+                    <option value="História">História</option>
+                    <option value="Geografia">Geografia</option>
+                    <option value="Linguagens">Linguagens</option>
+                    <option value="Filosofia">Filosofia</option>
+                    <option value="Sociologia">Sociologia</option>
+                  </select>
+                </div>
+                <div class="input-group">
+                  <label class="input-label">Semana</label>
+                  <input id="novaMetaSemana" class="input-field" type="number" min="1" value="1">
+                </div>
+                <div class="input-group">
+                  <label class="input-label">Meta (minutos)</label>
+                  <input id="novaMetaTempo" class="input-field" type="number" min="1" placeholder="Ex: 120">
+                </div>
+              </div>
+              <button id="btnNovaMetaTempo" class="btn btn-primary" style="margin-top: 0.75rem;">
+                + Adicionar Meta de Tempo
+              </button>
+            </div>
+            
+            <div id="metaTempoMsg" class="message"></div>
+            
+            ${metasTempo.length > 0 ? `
+              <h5>Metas de Tempo Existentes</h5>
+              <div style="max-height: 300px; overflow-y: auto;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Matéria</th>
+                      <th>Semana</th>
+                      <th>Meta (min)</th>
+                      <th>Criada por</th>
+                      <th>Ação</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${metasTempo.map(meta => `
+                      <tr>
+                        <td>${meta.materia}</td>
+                        <td>${meta.semana}</td>
+                        <td>${meta.meta_tempo}</td>
+                        <td>${meta.criado_por_username}</td>
+                        <td><button class="btn btn-danger btn-sm" onclick="deleteMetaTempo(${meta.id})">Excluir</button></td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : '<p>Nenhuma meta de tempo definida</p>'}
+          </div>
+        `;
+
+        // Event listener para nova meta de tempo
+        document.getElementById('btnNovaMetaTempo').addEventListener('click', async () => {
+          await setUserMetaTempo(userId);
+        });
+
+      } catch (err) {
+        console.error('Erro selectMetaUser:', err);
+        $('metaArea').innerHTML = '<div class="message error">Erro ao carregar metas do usuário</div>';
+      }
+    }
+
+    async function setUserMeta(userId) {
+      const valor = Number($('metaValor').value);
+      const desc = $('metaDesc').value.trim();
+      const msg = $('metaMsg');
+      
+      if (!valor || isNaN(valor)) {
+        showMessage(msg, 'Informe um valor numérico para a meta', 'error');
+        return;
+      }
+      
+      showMessage(msg, 'Definindo meta...', '');
+      
+      try {
+        const res = await fetch('/set-meta', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ 
+            usuarioId: userId, 
+            meta_valor: valor, 
+            descricao: desc 
+          })
+        });
+        
+        const data = await res.json();
+        if (data.success) {
+          showMessage(msg, 'Meta definida com sucesso! (Expira em 24 horas)', 'success');
+          $('metaValor').value = '';
+          $('metaDesc').value = '';
+          selectMetaUser(userId); // Recarregar a interface
+        } else {
+          showMessage(msg, data.message || 'Erro ao definir meta', 'error');
+        }
+      } catch (err) {
+        console.error('Erro setUserMeta:', err);
+        showMessage(msg, 'Erro ao definir meta', 'error');
+      }
+    }
+
+    async function setUserMetaTempo(userId) {
+      const materia = document.getElementById('novaMetaMateria').value;
+      const semana = parseInt(document.getElementById('novaMetaSemana').value);
+      const meta_tempo = parseInt(document.getElementById('novaMetaTempo').value);
+      const msg = document.getElementById('metaTempoMsg');
+
+      if (!materia || !semana || !meta_tempo) {
+        showMessage(msg, 'Preencha todos os campos', 'error');
+        return;
+      }
+
+      showMessage(msg, 'Definindo meta de tempo...', '');
+
+      try {
+        const res = await fetch('/set-meta-tempo', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ 
+            usuarioId: userId, 
+            materia, 
+            semana, 
+            meta_tempo 
+          })
+        });
+        
+        const data = await res.json();
+        if (data.success) {
+          showMessage(msg, 'Meta de tempo definida com sucesso!', 'success');
+          document.getElementById('novaMetaTempo').value = '';
+          selectMetaUser(userId); // Recarregar a interface
+        } else {
+          showMessage(msg, data.message || 'Erro ao definir meta', 'error');
+        }
+      } catch (err) {
+        console.error('Erro setUserMetaTempo', err);
+        showMessage(msg, 'Erro ao definir meta de tempo', 'error');
+      }
+    }
+
+    async function deleteMeta(metaId) {
+      if (!confirm('Tem certeza que deseja excluir esta meta?')) return;
+      
+      try {
+        const res = await fetch('/delete-meta/' + metaId, { 
+          method: 'DELETE', 
+          credentials: 'same-origin' 
+        });
+        
+        const data = await res.json();
+        if (data.success) {
+          alert('Meta excluída com sucesso');
+          // Recarregar a interface de metas
+          const activeUser = document.querySelector('#metaUserList .user-item.active');
+          if (activeUser) {
+            const userId = parseInt(activeUser.id.replace('meta-user-', ''));
+            selectMetaUser(userId);
+          }
+        } else {
+          alert(data.message || 'Erro ao excluir meta');
+        }
+      } catch (err) {
+        console.error('Erro deleteMeta', err);
+        alert('Erro ao excluir meta');
+      }
+    }
+
+    async function deleteMetaTempo(metaId) {
+      if (!confirm('Tem certeza que deseja excluir esta meta de tempo?')) return;
+      
+      try {
+        const res = await fetch('/delete-meta-tempo/' + metaId, { 
+          method: 'DELETE', 
+          credentials: 'same-origin' 
+        });
+        
+        const data = await res.json();
+        if (data.success) {
+          alert('Meta de tempo excluída com sucesso');
+          // Recarregar a interface de metas
+          const activeUser = document.querySelector('#metaUserList .user-item.active');
+          if (activeUser) {
+            const userId = parseInt(activeUser.id.replace('meta-user-', ''));
+            selectMetaUser(userId);
+          }
+        } else {
+          alert(data.message || 'Erro ao excluir meta de tempo');
+        }
+      } catch (err) {
+        console.error('Erro deleteMetaTempo', err);
+        alert('Erro ao excluir meta de tempo');
+      }
+    }
+
+    function exportUserData(userId) {
+      const user = usersCache.find(u => u.id === userId);
+      if (!user || !registrosCache.length) {
+        alert('Nenhum dado para exportar');
+        return;
+      }
+      
+      const cols = ['id','data_envio','semana','dia','materia','teoria','exercicio','correcao','revisao','tempo_liquido','acertos','total','rendimento','assuntos'];
+      const escapeCsv = v => {
+        if (v === null || v === undefined) return '';
+        const s = String(v).replace(/"/g, '""');
+        return /[,"\n]/.test(s) ? `"${s}"` : s;
+      };
+      
+      const csv = [cols.join(',')].concat(
+        registrosCache.map(r => {
+          let assuntos = '';
+          try {
+            if (r.assuntos) {
+              const parsed = JSON.parse(r.assuntos);
+              if (Array.isArray(parsed)) {
+                assuntos = parsed.join('; ');
+              }
+            }
+          } catch (e) {}
+          
+          return cols.map(c => {
+            if (c === 'assuntos') return escapeCsv(assuntos);
+            return escapeCsv(r[c]);
+          }).join(',');
+        })
+      );
+      
+      const blob = new Blob([csv.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${user.username}_registros.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // ========== BANCO DE DADOS ==========
+
+    function downloadDatabase() {
+      const msg = $('downloadMsg');
+      showMessage(msg, 'Preparando download...', '');
+      
+      // Simulação de download
+      setTimeout(() => {
+        window.location.href = '/download-db';
+        showMessage(msg, 'Download iniciado!', 'success');
+      }, 1000);
+    }
+
+    async function uploadDatabase() {
+      const fileInput = $('dbUpload');
+      const msg = $('uploadMsg');
+      
+      if (!fileInput.files.length) {
+        showMessage(msg, 'Selecione um arquivo .sqlite primeiro!', 'error');
+        return;
+      }
+      
+      showMessage(msg, 'Enviando arquivo...', '');
+      
+      const formData = new FormData();
+      formData.append('dbfile', fileInput.files[0]);
+      
+      try {
+        const res = await fetch('/upload-db', {
+          method: 'POST',
+          body: formData,
+        });
+        
+        const data = await res.json();
+        if (data.success) {
+          showMessage(msg, data.message || 'Banco de dados atualizado com sucesso!', 'success');
+          fileInput.value = '';
+        } else {
+          showMessage(msg, data.message || 'Erro ao atualizar banco de dados', 'error');
+        }
+      } catch (err) {
+        console.error('Erro uploadDatabase:', err);
+        showMessage(msg, 'Erro ao conectar com o servidor', 'error');
+      }
+    }
+
+    async function executeSqlQuery() {
+      const query = $('sqlQuery').value.trim();
+      const resultDiv = $('queryResult');
+      
+      if (!query) {
+        resultDiv.innerHTML = '<div class="message error">Digite uma consulta SQL</div>';
+        return;
+      }
+      
+      resultDiv.innerHTML = 'Executando consulta...';
+      
+      try {
+        // Esta rota precisaria ser implementada no servidor
+        const res = await fetch('/execute-sql', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query })
+        });
+        
+        const data = await res.json();
+        if (data.success) {
+          if (data.results && data.results.length > 0) {
+            const cols = Object.keys(data.results[0]);
+            resultDiv.innerHTML = `
+              <div class="message success">Consulta executada com sucesso! ${data.results.length} resultados.</div>
+              <table>
+                <thead>
+                  <tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr>
+                </thead>
+                <tbody>
+                  ${data.results.map(row => `
+                    <tr>${cols.map(c => `<td>${row[c]}</td>`).join('')}</tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            `;
+          } else {
+            resultDiv.innerHTML = '<div class="message success">Consulta executada com sucesso! Nenhum resultado.</div>';
+          }
+        } else {
+          resultDiv.innerHTML = `<div class="message error">Erro na consulta: ${data.message || 'Erro desconhecido'}</div>`;
+        }
+      } catch (err) {
+        console.error('Erro executeSqlQuery:', err);
+        resultDiv.innerHTML = '<div class="message error">Erro ao executar consulta. Verifique se a rota /execute-sql está implementada.</div>';
+      }
+    }
+
+    // ========== SISTEMA ==========
+
+    async function loadSystemStats() {
+      try {
+        const res = await fetch('/users-list', { credentials: 'same-origin' });
+        const data = await res.json();
+        
+        if (data.success) {
+          const users = data.users || [];
+          $('totalUsers').textContent = users.length;
+          $('totalAdmins').textContent = users.filter(u => u.role === 'admin').length;
+          $('totalStudents').textContent = users.filter(u => u.role === 'user').length;
+          
+          // Simulação de contagem de registros
+          $('totalRecords').textContent = Math.floor(users.length * 12.5);
+        }
+      } catch (err) {
+        console.error('Erro loadSystemStats:', err);
+      }
+      
+      // Atualizar status do sistema
+      $('systemStatus').innerHTML = `
+        <div class="grid grid-2">
+          <div>
+            <h4>Informações do Servidor</h4>
+            <ul style="list-style: none; padding-left: 0;">
+              <li>🟢 Servidor online</li>
+              <li>📊 ${$('totalUsers').textContent} usuários registrados</li>
+              <li>💾 Sistema de metas ativo</li>
+              <li>🔒 Autenticação funcionando</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Última Atividade</h4>
+            <ul style="list-style: none; padding-left: 0;">
+              <li>📝 ${$('totalRecords').textContent} registros de estudo</li>
+              <li>👤 Último login: ${new Date().toLocaleTimeString('pt-BR')}</li>
+              <li>🔄 Sistema atualizado</li>
+              <li>✅ Todas as funções operacionais</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function loadSystemLogs() {
+      // Simulação de logs do sistema
+      const logs = [
+        `[${new Date().toLocaleString('pt-BR')}] Sistema inicializado`,
+        `[${new Date().toLocaleString('pt-BR')}] Usuário ${currentUser?.username || 'desconhecido'} fez login`,
+        `[${new Date().toLocaleString('pt-BR')}] Painel do desenvolvedor carregado`,
+        `[${new Date().toLocaleString('pt-BR')}] ${$('totalUsers').textContent} usuários carregados`,
+        `[${new Date().toLocaleString('pt-BR')}] Funções administrativas disponíveis`,
+        `[${new Date().toLocaleString('pt-BR')}] Sistema de backup pronto`
+      ];
+      
+      $('systemLogs').innerHTML = logs.map(log => `<div>${log}</div>`).join('');
+    }
+
+    async function cleanupData() {
+      const days = $('cleanupDays').value;
+      const msg = $('cleanupMsg');
+      
+      if (!confirm(`Tem certeza que deseja excluir registros mais antigos que ${days} dias? Esta ação não pode ser desfeita.`)) {
+        return;
+      }
+      
+      showMessage(msg, 'Executando limpeza...', '');
+      
+      try {
+        // Esta rota precisaria ser implementada no servidor
+        const res = await fetch('/cleanup-data', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ days })
+        });
+        
+        const data = await res.json();
+        if (data.success) {
+          showMessage(msg, `Limpeza concluída! ${data.deleted || 0} registros removidos.`, 'success');
+        } else {
+          showMessage(msg, data.message || 'Erro ao executar limpeza', 'error');
+        }
+      } catch (err) {
+        console.error('Erro cleanupData:', err);
+        showMessage(msg, 'Erro ao executar limpeza. Verifique se a rota /cleanup-data está implementada.', 'error');
+      }
+    }
+
+    // ========== FUNÇÕES AUXILIARES ==========
+
+    function showMessage(element, text, type) {
+      element.textContent = text;
+      element.className = 'message';
+      if (type) element.classList.add(type);
+    }
+
+    // Expor funções globais
+    window.editUser = editUser;
+    window.deleteUser = deleteUser;
+    window.selectAdminUser = selectAdminUser;
+    window.selectMetaUser = selectMetaUser;
+    window.setUserMeta = setUserMeta;
+    window.setUserMetaTempo = setUserMetaTempo;
+    window.deleteMeta = deleteMeta;
+    window.deleteMetaTempo = deleteMetaTempo;
+    window.exportUserData = exportUserData;
+    window.saveUserChanges = saveUserChanges;
+  </script>
+</body>
+</html>

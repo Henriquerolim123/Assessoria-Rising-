@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assessoria Rising | Painel do Aluno</title>
+<style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    @keyframes pulse-success {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      }
+      50% {
+        box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+      }
+    }
+
+    .meta-alcancada {
+      animation: pulse-success 2s ease-in-out;
+      border-color: hsl(var(--accent)) !important;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .meta-tempo-item {
+      animation: slideInUp 0.5s ease-out;
+    }
+
+    :root {
+      /* Light Theme - White & Black Base */
+      --background: 0 0% 100%;
+      --foreground: 0 0% 10%;
+
+      /* Card System */
+      --card: 0 0% 100%;
+      --card-foreground: 0 0% 10%;
+      --card-hover: 0 0% 98%;
+
+      /* Brand Colors - Sophisticated Black/Gray Accents */
+      --primary: 0 0% 10%;
+      --primary-light: 0 0% 25%;
+      --primary-dark: 0 0% 5%;
+      --primary-foreground: 0 0% 100%;
+
+      /* Secondary */
+      --secondary: 0 0% 20%;
+      --secondary-light: 0 0% 35%;
+      --secondary-foreground: 0 0% 100%;
+
+      /* Success/Accent - Elegant Green */
+      --accent: 160 84% 39%;
+      --accent-light: 160 84% 49%;
+      --accent-foreground: 0 0% 100%;
+
+      /* Warning - Refined Amber */
+      --warning: 38 92% 50%;
+      --warning-foreground: 0 0% 100%;
+
+      /* Muted */
+      --muted: 0 0% 96%;
+      --muted-foreground: 0 0% 45%;
+
+      /* Borders & Inputs */
+      --border: 0 0% 90%;
+      --input: 0 0% 98%;
+      --ring: 0 0% 10%;
+
+      /* Destructive */
+      --destructive: 0 84% 60%;
+      --destructive-foreground: 0 0% 100%;
+
+      /* Design Tokens */
+      --radius: 0.875rem;
+      --radius-lg: 1.125rem;
+      --radius-xl: 1.5rem;
+
+      /* Refined Shadows */
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+      --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.04);
+      --shadow-glow: 0 0 20px rgba(0, 0, 0, 0.08);
+      --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.04);
+
+      /* Transitions */
+      --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+      background-attachment: fixed;
+      color: hsl(var(--foreground));
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+
+    /* Subtle Grid Background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: -1;
+      opacity: 0.3;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Premium Header */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid hsl(var(--border));
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 0;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-icon {
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.75rem;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      transition: all var(--transition-base);
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+      }
+      50% {
+        opacity: 0.9;
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+      }
+    }
+
+    .logo-icon:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .logo-text h1 {
+      font-size: 1.875rem;
+      font-weight: 800;
+      color: hsl(var(--foreground));
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #000000 0%, #2a2a2a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .welcome-text {
+      font-size: 0.875rem;
+      color: hsl(var(--muted-foreground));
+      font-weight: 500;
+    }
+
+    /* Refined Button System */
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid hsl(var(--border));
+      background: white;
+      color: hsl(var(--foreground));
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: all var(--transition-base);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      white-space: nowrap;
+      font-family: inherit;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn:hover {
+      border-color: hsl(var(--foreground));
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+      background: hsl(var(--card-hover));
+    }
+
+    .btn:active {
+      transform: translateY(0);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+      color: white;
+      border-color: transparent;
+      box-shadow: var(--shadow-md);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+
+    .btn.active {
+      background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+      color: white;
+      border-color: transparent;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-icon {
+      width: 2.75rem;
+      height: 2.75rem;
+      padding: 0;
+      justify-content: center;
+      border-radius: var(--radius);
+    }
+
+    /* Premium Card Design */
+    .card {
+      background: white;
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid hsl(var(--border));
+      margin-bottom: 2rem;
+      animation: slideIn 0.5s ease-out;
+      transition: all var(--transition-base);
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+      border-color: hsl(var(--foreground) / 0.2);
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-title {
+      font-size: 1.375rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: hsl(var(--foreground));
+      letter-spacing: -0.02em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #000000 0%, #2a2a2a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Elegant Grid System */
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .grid-days {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+
+    .grid-materias {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+
+    .grid-inputs {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .grid-metas {
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    }
+
+    /* Refined Matéria Button */
+    .materia-btn {
+      height: 110px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.625rem;
+      transition: all var(--transition-base);
+      background: white;
+    }
+
+    .materia-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .materia-icon {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      box-shadow: var(--shadow-md);
+      transition: all var(--transition-base);
+    }
+
+    .materia-btn:hover .materia-icon {
+      transform: scale(1.15);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Premium Input System */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .input-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: hsl(var(--foreground));
+      letter-spacing: -0.01em;
+    }
+
+    .input-field {
+      padding: 0.875rem 1rem;
+      border: 1.5px solid hsl(var(--border));
+      border-radius: var(--radius-lg);
+      font-size: 0.9375rem;
+      transition: all var(--transition-base);
+      background: hsl(var(--input));
+      color: hsl(var(--foreground));
+      font-family: inherit;
+      box-shadow: var(--shadow-inner);
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: hsl(var(--foreground));
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05), var(--shadow-sm);
+      background: white;
+    }
+
+    .input-field:read-only {
+      background: hsl(var(--muted));
+      color: hsl(var(--foreground));
+      font-weight: 600;
+      border-color: hsl(var(--border));
+    }
+
+    /* Elegant Week Selector */
+    .week-selector {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .week-display {
+      padding: 1rem 2.5rem;
+      background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+      color: white;
+      border-radius: var(--radius-lg);
+      font-weight: 700;
+      font-size: 1.25rem;
+      box-shadow: var(--shadow-lg);
+      min-width: 180px;
+      text-align: center;
+      letter-spacing: -0.01em;
+    }
+
+    .week-nav {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    /* Section Divider */
+    .section-divider {
+      margin: 2rem 0;
+      border: none;
+      border-top: 1.5px solid hsl(var(--border));
+    }
+
+    /* Premium Action Buttons */
+    .action-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid hsl(var(--border));
+      flex-wrap: wrap;
+    }
+
+    .action-buttons .btn {
+      flex: 1;
+      min-width: 220px;
+      justify-content: center;
+      height: 3.25rem;
+      font-size: 1rem;
+    }
+
+    /* Refined Message */
+    .message {
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-lg);
+      font-size: 0.9375rem;
+      margin-top: 1rem;
+      display: none;
+      animation: slideIn 0.3s ease-out;
+      font-weight: 500;
+    }
+
+    .message.success {
+      background: hsl(var(--accent) / 0.08);
+      color: hsl(var(--accent));
+      border: 1.5px solid hsl(var(--accent) / 0.2);
+      display: block;
+    }
+
+    .message.error {
+      background: hsl(var(--destructive) / 0.08);
+      color: hsl(var(--destructive));
+      border: 1.5px solid hsl(var(--destructive) / 0.2);
+      display: block;
+    }
+
+    /* Icon */
+    .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.375rem;
+    }
+
+    /* Refined Day Button */
+    .day-btn {
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 1.0625rem;
+      transition: all var(--transition-base);
+      letter-spacing: -0.01em;
+    }
+
+    .day-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Hidden */
+    .hidden {
+      display: none !important;
+    }
+
+    /* Premium Assuntos Container */
+    .assuntos-container {
+      max-height: 240px;
+      overflow-y: auto;
+      margin-top: 1rem;
+      padding-right: 0.5rem;
+    }
+
+    .assunto-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.25rem;
+      background: hsl(var(--muted) / 0.5);
+      border-radius: var(--radius-lg);
+      margin-bottom: 0.75rem;
+      border: 1.5px solid hsl(var(--border));
+      transition: all var(--transition-base);
+    }
+
+    .assunto-item:hover {
+      border-color: hsl(var(--foreground) / 0.3);
+      box-shadow: var(--shadow-sm);
+      background: white;
+    }
+
+    .btn-remove {
+      background: none;
+      border: none;
+      color: hsl(var(--destructive));
+      cursor: pointer;
+      padding: 0.375rem 0.625rem;
+      border-radius: var(--radius);
+      font-size: 1.125rem;
+      transition: all var(--transition-fast);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-remove:hover {
+      background: hsl(var(--destructive) / 0.1);
+    }
+
+    .small {
+      font-size: 0.875rem;
+      color: hsl(var(--muted-foreground));
+      font-weight: 500;
+    }
+
+    /* Scale Animation */
+    .animate-scale {
+      animation: scaleIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1rem;
+      }
+
+      .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .week-selector {
+        flex-direction: column;
+      }
+
+      .grid-days {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-materias {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-metas {
+        grid-template-columns: 1fr;
+      }
+
+      .action-buttons .btn {
+        min-width: 100%;
+      }
+
+      .card {
+        padding: 1.5rem;
+      }
+    }
+
+    /* Elegant Scrollbar */
+    .assuntos-container::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    .assuntos-container::-webkit-scrollbar-track {
+      background: hsl(var(--muted));
+      border-radius: var(--radius);
+    }
+
+    .assuntos-container::-webkit-scrollbar-thumb {
+      background: hsl(var(--foreground) / 0.2);
+      border-radius: var(--radius);
+    }
+
+    .assuntos-container::-webkit-scrollbar-thumb:hover {
+      background: hsl(var(--foreground) / 0.3);
+    }
+
+    /* Premium Progress Bars */
+    .progress-bar {
+      height: 10px;
+      background: hsl(var(--muted));
+      border-radius: 5px;
+      overflow: hidden;
+      margin-top: 0.75rem;
+      box-shadow: var(--shadow-inner);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(to right, #000000, #2a2a2a);
+      border-radius: 5px;
+      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Premium Metas Styling */
+    .meta-item {
+      padding: 1.5rem;
+      border-radius: var(--radius-xl);
+      background: white;
+      margin-bottom: 1.25rem;
+      border: 1.5px solid hsl(var(--border));
+      transition: all var(--transition-base);
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .meta-item:hover {
+      border-color: hsl(var(--foreground) / 0.3);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .meta-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .meta-title {
+      font-weight: 700;
+      color: hsl(var(--foreground));
+      font-size: 1.125rem;
+      flex: 1;
+      margin-right: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .meta-status {
+      font-size: 0.8125rem;
+      padding: 0.5rem 1rem;
+      border-radius: 0.625rem;
+      font-weight: 600;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+
+    .meta-status.active {
+      background: hsl(var(--accent) / 0.1);
+      color: hsl(var(--accent));
+      border: 1.5px solid hsl(var(--accent) / 0.2);
+    }
+
+    .meta-status.expired {
+      background: hsl(var(--destructive) / 0.1);
+      color: hsl(var(--destructive));
+      border: 1.5px solid hsl(var(--destructive) / 0.2);
+    }
+
+    .meta-content {
+      font-size: 0.9375rem;
+      color: hsl(var(--muted-foreground));
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .meta-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1.5px solid hsl(var(--border));
+    }
+
+    .meta-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+    }
+
+    .meta-checkbox input {
+      width: 20px;
+      height: 20px;
+      accent-color: hsl(var(--accent));
+      cursor: pointer;
+    }
+
+    .meta-checkbox label {
+      font-size: 0.9375rem;
+      cursor: pointer;
+      font-weight: 500;
+      color: hsl(var(--foreground));
+    }
+
+    .meta-info {
+      font-size: 0.8125rem;
+      color: hsl(var(--muted-foreground));
+      font-weight: 500;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: hsl(var(--muted-foreground));
+    }
+
+    .empty-state .icon {
+      font-size: 3.5rem;
+      margin-bottom: 1.25rem;
+      display: block;
+      opacity: 0.5;
+    }
+
+    .meta-section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      font-size: 1.375rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .meta-section {
+      margin-bottom: 2.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo-area">
+          <div class="logo-icon">
+            <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem; background: linear-gradient(135deg, #000000, #1a1a1a); color: white; border-radius: 1rem;">
+              <img src="assets/logo-circle.png" alt="Rising Logo">
+            </div>
+          </div>
+          <div class="logo-text">
+            <h1>Assessoria Rising</h1>
+            <p class="welcome-text" id="welcome">Carregando...</p>
+          </div>
+        </div>
+        <div style="display: flex; gap: 0.625rem; flex-wrap: wrap;">
+          <button class="btn" id="dashboardBtn">
+            <span class="icon">🏠</span>
+            Dashboard
+          </button>
+          <button class="btn" id="metasBtn">
+            <span class="icon">🎯</span>
+            horário de estudos
+          </button>
+          <button class="btn" id="logoutBtn">
+            <span class="icon">🚪</span>
+            Sair
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+  
+  <main class="container" style="padding: 2rem 1.5rem;">
+    <!-- Verificar parâmetro da URL para mostrar a tela correta -->
+    <div id="dailyView" style="display: none;">
+      <!-- Seletor de Semana -->
+      <div class="card">
+        <div class="week-selector">
+          <div class="card-title">
+            <span class="icon">📅</span>
+            <span>Selecione a Semana</span>
+          </div>
+          <div class="week-nav">
+            <button class="btn btn-icon" id="prevWeek">◀</button>
+            <div class="week-display" id="weekDisplay">Semana 1</div>
+            <button class="btn btn-icon" id="nextWeek">▶</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seletor de Dia -->
+      <div class="card">
+        <div class="card-title">
+          <span class="icon">📅</span>
+          <span>Escolha o Dia da Semana</span>
+        </div>
+        <div class="grid grid-days" id="days"></div>
+      </div>
+
+      <!-- Seletor de Matéria -->
+      <div class="card hidden" id="materiaCard">
+        <div class="card-title">
+          <span class="icon">📚</span>
+          <span>Escolha a Matéria</span>
+          <span id="selectedDay" style="color: hsl(var(--muted-foreground)); font-size: 0.875rem; font-weight: 400;"></span>
+        </div>
+        <div class="grid grid-materias" id="subjects"></div>
+      </div>
+
+      <!-- Formulário de Registro Diário -->
+      <div id="formArea"></div>
+    </div>
+
+    <!-- Card de Simulados -->
+    <div id="simuladoView" style="display: none;">
+      <div class="card">
+        <div style="margin-bottom: 1.5rem;">
+          <h2 class="gradient-text" style="font-size: 1.5rem; font-weight: 700;">
+            📝 Registrar Simulado
+          </h2>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h3 class="card-title" style="font-size: 1.125rem;">
+            <span class="icon">📝</span>
+            <span>Dados do Simulado</span>
+          </h3>
+          <div class="grid grid-inputs">
+            <div class="input-group" style="grid-column: 1 / -1;">
+              <label class="input-label">Nome do Simulado</label>
+              <input id="simuladoNome" class="input-field" type="text" placeholder="Ex: Simulado ENEM 2024 - 1">
+            </div>
+            <div class="input-group">
+              <label class="input-label">Linguagens</label>
+              <input id="simuladoLinguagens" class="input-field" type="number" min="0" max="45" placeholder="0 a 45">
+            </div>
+            <div class="input-group">
+              <label class="input-label">Humanas</label>
+              <input id="simuladoHumanas" class="input-field" type="number" min="0" max="45" placeholder="0 a 45">
+            </div>
+            <div class="input-group">
+              <label class="input-label">Exatas</label>
+              <input id="simuladoExatas" class="input-field" type="number" min="0" max="45" placeholder="0 a 45">
+            </div>
+            <div class="input-group">
+              <label class="input-label">Natureza</label>
+              <input id="simuladoNatureza" class="input-field" type="number" min="0" max="45" placeholder="0 a 45">
+            </div>
+          </div>
+        </div>
+
+        <div class="action-buttons" style="margin-top: 1rem; padding-top: 0; border-top: none;">
+          <button id="btn-enviar-simulado" class="btn btn-primary">✅ Enviar Simulado</button>
+        </div>
+        
+        <div id="msgSimulado" class="message"></div>
+
+        <!-- Lista de Simulados Registrados -->
+        <div style="margin-top: 2rem;">
+          <h3 class="card-title" style="font-size: 1.125rem;">
+            <span class="icon">📊</span>
+            <span>Meus Simulados</span>
+          </h3>
+          <div id="listaSimulados" class="assuntos-container">
+            <!-- Lista de simulados será preenchida aqui -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- View de Metas -->
+    <div id="metasView" style="display: none;">
+      <div class="card">
+        <div style="margin-bottom: 1.5rem;">
+          <h2 class="gradient-text" style="font-size: 1.5rem; font-weight: 700;">
+           Horário de estudos
+          </h2>
+          
+          <p style="color: hsl(var(--muted-foreground)); margin-top: 0.5rem;">
+            Acompanhe todos os seus estudos da semana em um só lugar
+          </p>
+        </div>
+
+        <!-- Conteúdo das metas será carregado aqui -->
+        <div id="metasContent">
+          <div id="myMeta">Carregando metas...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botões de Navegação -->
+    <div class="action-buttons" style="justify-content: center; margin-top: 1rem; border-top: none; padding-top: 0;">
+      <button id="btnDesempenho" class="btn">
+        <span class="icon">📊</span>
+        Meu Desempenho
+      </button>
+    </div>
+  </main>
+
+<script>
+    // Lista de matérias com ícones
+    const materias = [
+      { nome: "Matemática", icon: "🔢", cor: "linear-gradient(to bottom right, #000000, #1a1a1a)" },
+      { nome: "Física", icon: "⚛️", cor: "linear-gradient(to bottom right, #000000, #1a1a1a)" },
+      { nome: "Química", icon: "⚗️", cor: "linear-gradient(to bottom right, #000000, #1a1a1a)" },
+      { nome: "Biologia", icon: "🧬", cor: "linear-gradient(to bottom right, #000000, #1a1a1a)" },
+      { nome: "História", icon: "🏛️", cor: "linear-gradient(to bottom right, #000000, #1a1a1a)" },
+      { nome: "Geografia", icon: "🌍", cor: "linear-gradient(to bottom right, #000000, #1a1a1a)" },
+      { nome: "Linguagens", icon: "💬", cor: "linear-gradient(to bottom right, #000000, #1a1a1a)" },
+      { nome: "Filosofia", icon: "🧠", cor: "linear-gradient(to bottom right, #000000, #1a1a1a)" },
+      { nome: "Sociologia", icon: "👥", cor: "linear-gradient(to bottom right, #000000, #1a1a1a)" },
+    ];
+
+    const dias = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"];
+
+    let semana = getWeekNumber(new Date());
+    let diaSelecionado = null;
+    let materiaSelecionada = null;
+    let user = null;
+
+    // ========== SISTEMA DE METAS ==========
+    let minhasMetas = { escritas: [], tempo: [] };
+    let meusRegistros = [];
+
+    // Carregar todas as metas (apenas na view de metas)
+    async function carregarTodasAsMetas() {
+      try {
+        const res = await fetch(`/todas-metas?semana=${semana}`);
+        const data = await res.json();
+        if (data.success) {
+          minhasMetas = data.metas;
+          await carregarMeusRegistros();
+          renderizarTodasAsMetas();
+        }
+      } catch (err) {
+        console.error('Erro ao carregar todas as metas:', err);
+        await carregarMetasEscritas();
+        await carregarMetasTempo();
+        await carregarMeusRegistros();
+      }
+    }
+
+    async function carregarMetasEscritas() {
+      try {
+        const res = await fetch('/minhas-metas-ativas');
+        const data = await res.json();
+        if (data.success) {
+          minhasMetas.escritas = data.metas || [];
+        }
+      } catch (err) {
+        console.error('Erro ao carregar metas escritas:', err);
+      }
+    }
+
+    async function carregarMetasTempo() {
+      try {
+        const res = await fetch('/minhas-metas-tempo');
+        const data = await res.json();
+        if (data.success) {
+          minhasMetas.tempo = data.metas || [];
+        }
+      } catch (err) {
+        console.error('Erro ao carregar metas de tempo:', err);
+      }
+    }
+
+    async function carregarMeusRegistros() {
+      try {
+        const res = await fetch('/meus-registros');
+        const data = await res.json();
+        if (data.success) {
+          meusRegistros = data.registros || [];
+        }
+      } catch (err) {
+        console.error('Erro ao carregar registros:', err);
+        meusRegistros = [];
+      }
+    }
+
+    function calcularTempoRealizadoSemana(materia, semanaAlvo) {
+      const registrosDaSemana = meusRegistros.filter(reg => 
+        reg.materia === materia && reg.semana === semanaAlvo
+      );
+      
+      return registrosDaSemana.reduce((total, reg) => total + (reg.tempo_liquido || 0), 0);
+    }
+
+    function renderizarTodasAsMetas() {
+      const container = document.getElementById('myMeta');
+      if (!container) return;
+
+      let html = '';
+
+      // Metas escritas
+      const agora = new Date();
+      const metasEscritasAtivas = minhasMetas.escritas.filter(meta => {
+        const dataExpiracao = new Date(new Date(meta.data_criacao).getTime() + 7 * 24 * 60 * 60 * 1000);
+        return dataExpiracao > agora;
+      });
+
+      if (metasEscritasAtivas.length > 0) {
+        html += `
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+              <span style="font-size: 1.25rem;">🎯</span>
+              <strong style="font-size: 1.125rem;">Metas Escritas</strong>
+            </div>
+        `;
+
+        metasEscritasAtivas.forEach((meta, index) => {
+          const dataCriacao = new Date(meta.data_criacao);
+          const dataExpiracao = new Date(dataCriacao.getTime() + 7 * 24 * 60 * 60 * 1000);
+          const horasRestantes = Math.max(0, Math.round((dataExpiracao.getTime() - agora.getTime()) / (60 * 60 * 1000)));
+          
+          let statusHtml = '';
+          let statusClass = '';
+          if (horasRestantes > 0) {
+            statusHtml = `<span style="font-size: 0.875rem;">⏱️</span> Expira em ${horasRestantes}h`;
+            statusClass = 'active';
+          } else {
+            statusHtml = `✗ Expirada`;
+            statusClass = 'expired';
+          }
+          
+          html += `
+            <div class="card" style="margin-bottom: ${index < metasEscritasAtivas.length - 1 ? '1rem' : '0'};">
+              <div class="meta-header">
+                <div class="meta-content">
+                  <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; flex-wrap: wrap;">
+                    <span style="font-weight: 700; color: hsl(var(--primary));">${meta.meta_valor}</span>
+                  </div>
+                  ${meta.descricao ? `<div style="font-size: 0.875rem; color: hsl(var(--muted-foreground)); margin-bottom: 0.25rem;">${meta.descricao}</div>` : ''}
+                  <div style="font-size: 0.75rem; color: hsl(var(--muted-foreground));">
+                    Definida em ${dataCriacao.toLocaleDateString('pt-BR')} por ${meta.criado_por_username || 'professor'}
+                  </div>
+                </div>
+                <div class="meta-status ${statusClass}" style="margin-left: auto; padding: 0.25rem 0.5rem; border-radius: 0.375rem; font-size: 0.75rem; font-weight: 500; display: flex; align-items: center; gap: 0.25rem;">
+                  ${statusHtml}
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        html += `</div>`;
+      }
+
+      // Metas de tempo
+      const semanaAtual = semana;
+      const metasTempoDaSemana = minhasMetas.tempo.filter(meta => 
+        meta.semana == semanaAtual || meta.semana >= 55);
+
+      if (metasTempoDaSemana.length > 0) {
+        html += `
+          <div class="card">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <span style="font-size: 1rem;">⏱️</span>
+              <strong>Metas de Tempo - Semana ${semanaAtual}</strong>
+            </div>
+        `;
+
+        metasTempoDaSemana.forEach(meta => {
+          let tempoRealizado;
+          if (meta.semana >= 55) {
+            tempoRealizado = calcularTempoRealizadoSemana(meta.materia, semanaAtual);
+          } else {
+            tempoRealizado = meta.tempo_realizado || 0;
+          }
+          
+          const percentual = tempoRealizado && meta.meta_tempo ? 
+            Math.min(100, (tempoRealizado / meta.meta_tempo) * 100) : 0;
+          const restante = Math.max(0, meta.meta_tempo - tempoRealizado);
+          
+          html += `
+            <div class="meta-tempo-item" style="margin-bottom: 0.75rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+                <span style="font-weight: 500;">${meta.materia}</span>
+                <span style="font-size: 0.875rem; color: hsl(var(--muted-foreground));">
+                  ${tempoRealizado || 0}/${meta.meta_tempo} min
+                </span>
+              </div>
+              <div style="background: hsl(var(--muted)); border-radius: 4px; height: 8px; overflow: hidden;">
+                <div style="background: linear-gradient(to right, hsl(var(--primary)), hsl(var(--accent))); 
+                            height: 100%; width: ${percentual}%; transition: width 0.3s ease;"></div>
+              </div>
+              <div style="font-size: 0.75rem; color: hsl(var(--muted-foreground)); margin-top: 0.25rem;">
+                ${restante > 0 ? `${restante} min restantes` : 'Meta alcançada! 🎉'}
+                ${meta.semana >= 55 ? '<br><small>(Meta eterna - progresso da semana atual)</small>' : ''}
+              </div>
+            </div>
+          `;
+        });
+
+        html += `</div>`;
+      }
+
+      if (metasEscritasAtivas.length === 0 && metasTempoDaSemana.length === 0) {
+        html = `
+          <div style="text-align: center; padding: 1rem; color: hsl(var(--muted-foreground));">
+            <span style="font-size: 1.5rem; display: block; margin-bottom: 0.5rem;">🎯</span>
+            Nenhuma meta ativa no momento
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ========== INICIALIZAÇÃO ==========
+    document.addEventListener("DOMContentLoaded", async () => {
+      await carregarUser();
+      
+      const urlParams = new URLSearchParams(window.location.search);
+      const view = urlParams.get('view') || 'daily';
+      
+      if (view === 'daily') {
+        mostrarViewDiario();
+      } else if (view === 'simulated') {
+        mostrarViewSimulado();
+      } else if (view === 'metas') {
+        mostrarViewMetas();
+      }
+      
+      setupButtons();
+    });
+
+    function mostrarViewDiario() {
+      document.getElementById('dailyView').style.display = 'block';
+      document.getElementById('simuladoView').style.display = 'none';
+      document.getElementById('metasView').style.display = 'none';
+      renderWeek();
+      renderDays();
+      renderSubjects();
+    }
+
+    function mostrarViewSimulado() {
+      document.getElementById('dailyView').style.display = 'none';
+      document.getElementById('simuladoView').style.display = 'block';
+      document.getElementById('metasView').style.display = 'none';
+      carregarMeusSimulados();
+      // Reconfigurar o event listener do botão de simulado quando a view é mostrada
+      configurarBotaoSimulado();
+    }
+
+    function mostrarViewMetas() {
+      document.getElementById('dailyView').style.display = 'none';
+      document.getElementById('simuladoView').style.display = 'none';
+      document.getElementById('metasView').style.display = 'block';
+      carregarTodasAsMetas();
+    }
+
+    async function carregarUser() {
+      try {
+        const res = await fetch("/me");
+        const data = await res.json();
+        if (!data.logged) {
+          window.location.href = "/";
+          return;
+        }
+        user = data.user;
+        document.getElementById("welcome").textContent = `Olá, ${user.username} 👋`;
+      } catch (error) {
+        console.error("Erro ao carregar usuário:", error);
+        document.getElementById("welcome").textContent = "Olá, Estudante ENEM+ 👋";
+      }
+    }
+
+    function setupButtons() {
+      const prevWeekBtn = document.getElementById("prevWeek");
+      const nextWeekBtn = document.getElementById("nextWeek");
+      
+      if (prevWeekBtn && nextWeekBtn) {
+        prevWeekBtn.addEventListener("click", () => {
+          if (semana > 1) {
+            semana--;
+            renderWeek();
+          }
+        });
+
+        nextWeekBtn.addEventListener("click", () => {
+          semana++;
+          renderWeek();
+        });
+      }
+
+      document.getElementById("logoutBtn").addEventListener("click", async () => {
+        try {
+          await fetch("/logout", { method: "POST" });
+          window.location.href = "/";
+        } catch (error) {
+          console.error("Erro ao fazer logout:", error);
+        }
+      });
+
+      document.getElementById("dashboardBtn").addEventListener("click", () => {
+        window.location.href = "dashboardbranco.html";
+      });
+
+      document.getElementById("metasBtn").addEventListener("click", () => {
+        mostrarViewMetas();
+      });
+
+      document.getElementById("btnDesempenho").addEventListener("click", () => {
+        window.location.href = "desempenhobranco.html";
+      });
+
+      // Configurar o botão de simulado
+      configurarBotaoSimulado();
+    }
+
+    // Função específica para configurar o botão de simulado
+    function configurarBotaoSimulado() {
+      const btnEnviarSimulado = document.getElementById("btn-enviar-simulado");
+      if (btnEnviarSimulado) {
+        // Remover event listeners anteriores para evitar duplicação
+        btnEnviarSimulado.replaceWith(btnEnviarSimulado.cloneNode(true));
+        
+        // Adicionar novo event listener
+        document.getElementById("btn-enviar-simulado").addEventListener("click", async (e) => {
+          e.preventDefault();
+          await enviarSimulado();
+        });
+      }
+    }
+
+    function renderWeek() {
+  document.getElementById("weekDisplay").textContent = `Semana ${semana}`;
+  const prevWeekBtn = document.getElementById("prevWeek");
+  if (prevWeekBtn) {
+    prevWeekBtn.disabled = semana <= 1;
+  }
+  
+  diaSelecionado = null;
+  materiaSelecionada = null;
+  document.getElementById("materiaCard").classList.add("hidden");
+  document.getElementById("formArea").innerHTML = "";
+}
+
+    function renderDays() {
+      const daysEl = document.getElementById("days");
+      if (daysEl) {
+        daysEl.innerHTML = dias.map(d => 
+          `<button class="btn day-btn" onclick="selectDia('${d}', this)">${d}</button>`
+        ).join("");
+      }
+    }
+
+    function renderSubjects() {
+      const subEl = document.getElementById("subjects");
+      if (subEl) {
+        subEl.innerHTML = materias.map(m => 
+          `<button class="btn materia-btn" onclick="selectMateria('${m.nome}', this)">
+            <div class="materia-icon" style="background: ${m.cor}">${m.icon}</div>
+            <span>${m.nome}</span>
+          </button>`
+        ).join("");
+      }
+    }
+
+    window.selectDia = (d, btn) => {
+      document.querySelectorAll("#days .btn").forEach(x => x.classList.remove("active"));
+      btn.classList.add("active");
+      
+      diaSelecionado = d;
+      materiaSelecionada = null;
+      
+      document.getElementById("materiaCard").classList.remove("hidden");
+      document.getElementById("selectedDay").textContent = `(${d})`;
+      
+      document.querySelectorAll("#subjects .btn").forEach(x => x.classList.remove("active"));
+      document.getElementById("formArea").innerHTML = "";
+    };
+
+    window.selectMateria = async (m, btn) => {
+      if (!diaSelecionado) {
+        alert("Escolha um dia primeiro.");
+        return;
+      }
+      
+      document.querySelectorAll("#subjects .btn").forEach(x => x.classList.remove("active"));
+      btn.classList.add("active");
+      
+      materiaSelecionada = m;
+      
+      const query = new URLSearchParams({
+        semana,
+        dia: diaSelecionado,
+        materia: materiaSelecionada
+      });
+      
+      try {
+        const res = await fetch("/registro?" + query.toString());
+        const data = await res.json();
+        const reg = (data.success && data.registro) ? data.registro : null;
+        renderForm(reg);
+      } catch (error) {
+        console.error("Erro ao carregar registro:", error);
+        renderForm(null);
+      }
+    };
+
+    function calcTempoLiquido(t1, t2, t3, t4) {
+      return (Number(t1) || 0) + (Number(t2) || 0) + (Number(t3) || 0) + (Number(t4) || 0);
+    }
+
+    function calcRendimento(acertos, total) {
+      if (!total || total == 0) return 0;
+      return (acertos / total) * 100;
+    }
+
+    function renderForm(registro) {
+      const r = registro || {};
+      
+      document.getElementById("formArea").innerHTML = `
+        <div class="card animate-scale">
+          <div style="margin-bottom: 1.5rem;">
+            <h2 class="gradient-text" style="font-size: 1.5rem; font-weight: 700;">
+               ${materiaSelecionada} - ${diaSelecionado} (Semana ${semana})
+            </h2>
+          </div>
+
+          <!-- Tempos de Estudo -->
+          <div style="margin-bottom: 1.5rem;">
+            <h3 class="card-title" style="font-size: 1.125rem;">
+              <span class="icon">⏱️</span>
+              <span>Tempos de Estudo (minutos)</span>
+            </h3>
+            <div class="grid grid-inputs">
+              <div class="input-group">
+                <label class="input-label">Teoria</label>
+                <input id="f-teoria" class="input-field" type="number" value="${r.teoria || 0}" min="0">
+              </div>
+              <div class="input-group">
+                <label class="input-label">Exercício</label>
+                <input id="f-exercicio" class="input-field" type="number" value="${r.exercicio || 0}" min="0">
+              </div>
+              <div class="input-group">
+                <label class="input-label">Correção</label>
+                <input id="f-correcao" class="input-field" type="number" value="${r.correcao || 0}" min="0">
+              </div>
+              <div class="input-group">
+                <label class="input-label">Revisão</label>
+                <input id="f-revisao" class="input-field" type="number" value="${r.revisao || 0}" min="0">
+              </div>
+              <div class="input-group">
+                <label class="input-label">Tempo Líquido</label>
+                <input id="f-liquido" class="input-field" type="number" readonly value="${r.tempo_liquido || 0}">
+              </div>
+            </div>
+          </div>
+
+          <hr class="section-divider">
+
+          <!-- Desempenho em Questões -->
+          <div style="margin-bottom: 1.5rem;">
+            <h3 class="card-title" style="font-size: 1.125rem;">
+              <span class="icon">📝</span>
+              <span>Desempenho em Questões</span>
+            </h3>
+            <div class="grid grid-inputs">
+              <div class="input-group">
+                <label class="input-label">Acertos</label>
+                <input id="f-acertos" class="input-field" type="number" value="${r.acertos || 0}" min="0">
+              </div>
+              <div class="input-group">
+                <label class="input-label">Total Questões</label>
+                <input id="f-total" class="input-field" type="number" value="${r.total || 0}" min="0">
+              </div>
+              <div class="input-group">
+                <label class="input-label">Rendimento (%)</label>
+                <input id="f-rend" class="input-field" type="text" readonly value="${r.rendimento || 0}">
+              </div>
+            </div>
+          </div>
+
+          <hr class="section-divider">
+
+          <!-- Assuntos Específicos -->
+          <div style="margin-bottom: 1.5rem;">
+            <h3 class="card-title" style="font-size: 1.125rem;">
+              <span class="icon">📖</span>
+              <span>Assuntos Estudados</span>
+            </h3>
+            
+            <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <input id="inputAssunto" class="input-field" type="text" placeholder="Ex: Funções, Geometria, Álgebra..." style="flex: 1;">
+              <button id="btnAddAssunto" class="btn btn-primary" type="button">
+                <span style="font-size: 1.25rem;">+</span> Adicionar
+              </button>
+            </div>
+            
+            <div class="assuntos-container" id="listaAssuntos">
+              ${(r.assuntos ? JSON.parse(r.assuntos) : []).map(assunto => `
+                <div class="assunto-item">
+                  <span>${assunto}</span>
+                  <button type="button" class="btn-remove" onclick="removerAssunto('${assunto}')">✕</button>
+                </div>
+              `).join('')}
+            </div>
+            
+            <div class="small" style="margin-top: 0.5rem;">
+              💡 Adicione todos os assuntos específicos que você estudou nesta matéria
+            </div>
+          </div>
+
+          <!-- Botões de Ação -->
+          <div class="action-buttons">
+            <button id="btn-calc" class="btn">🔢 Calcular</button>
+            <button id="btn-send" class="btn btn-primary">✅ Salvar Registro</button>
+          </div>
+          
+          <div id="msg" class="message"></div>
+        </div>
+      `;
+
+      window.assuntosLista = r.assuntos ? JSON.parse(r.assuntos) : [];
+      if (!Array.isArray(window.assuntosLista)) {
+        window.assuntosLista = [];
+      }
+
+      document.getElementById("btnAddAssunto").addEventListener("click", adicionarAssunto);
+      document.getElementById("inputAssunto").addEventListener("keypress", function(e) {
+        if (e.key === "Enter") {
+          adicionarAssunto();
+        }
+      });
+
+      document.getElementById("btn-calc").addEventListener("click", calcular);
+      
+      document.getElementById("f-teoria").addEventListener("input", calcular);
+      document.getElementById("f-exercicio").addEventListener("input", calcular);
+      document.getElementById("f-correcao").addEventListener("input", calcular);
+      document.getElementById("f-revisao").addEventListener("input", calcular);
+      document.getElementById("f-acertos").addEventListener("input", calcular);
+      document.getElementById("f-total").addEventListener("input", calcular);
+
+      document.getElementById("btn-send").addEventListener("click", enviarRegistro);
+    }
+
+    function adicionarAssunto() {
+      const input = document.getElementById("inputAssunto");
+      const assunto = input.value.trim();
+      
+      if (assunto && !window.assuntosLista.includes(assunto)) {
+        window.assuntosLista.push(assunto);
+        input.value = "";
+        atualizarListaAssuntos();
+      } else if (window.assuntosLista.includes(assunto)) {
+        showMessage("Este assunto já foi adicionado!", "error");
+      }
+    }
+
+    function atualizarListaAssuntos() {
+      const lista = document.getElementById("listaAssuntos");
+      lista.innerHTML = window.assuntosLista.map(assunto => `
+        <div class="assunto-item">
+          <span>${assunto}</span>
+          <button type="button" class="btn-remove" onclick="removerAssunto('${assunto}')">✕</button>
+        </div>
+      `).join('');
+    }
+
+    window.removerAssunto = (assunto) => {
+      window.assuntosLista = window.assuntosLista.filter(a => a !== assunto);
+      atualizarListaAssuntos();
+    };
+
+    function calcular() {
+      const teoria = Number(document.getElementById("f-teoria").value) || 0;
+      const exercicio = Number(document.getElementById("f-exercicio").value) || 0;
+      const correcao = Number(document.getElementById("f-correcao").value) || 0;
+      const revisao = Number(document.getElementById("f-revisao").value) || 0;
+      const acertos = Number(document.getElementById("f-acertos").value) || 0;
+      const total = Number(document.getElementById("f-total").value) || 0;
+      
+      const tempoLiquido = calcTempoLiquido(teoria, exercicio, correcao, revisao);
+      document.getElementById("f-liquido").value = tempoLiquido;
+      
+      const rendimento = calcRendimento(acertos, total);
+      document.getElementById("f-rend").value = rendimento.toFixed(1);
+    }
+
+    function showMessage(text, type = "success") {
+      const msgEl = document.getElementById("msg");
+      msgEl.textContent = text;
+      msgEl.className = "message " + type;
+      
+      setTimeout(() => {
+        msgEl.textContent = "";
+        msgEl.className = "message";
+      }, 5000);
+    }
+
+    async function enviarRegistro() {
+      const btnSend = document.getElementById("btn-send");
+      const originalText = btnSend.innerHTML;
+      
+      // Desabilitar o botão para evitar múltiplos cliques
+      btnSend.disabled = true;
+      btnSend.innerHTML = "⏳ Salvando...";
+
+      const payload = {
+        semana,
+        dia: diaSelecionado,
+        materia: materiaSelecionada,
+        teoria: Number(document.getElementById("f-teoria").value) || 0,
+        exercicio: Number(document.getElementById("f-exercicio").value) || 0,
+        correcao: Number(document.getElementById("f-correcao").value) || 0,
+        revisao: Number(document.getElementById("f-revisao").value) || 0,
+        tempo_liquido: Number(document.getElementById("f-liquido").value) || 0,
+        acertos: Number(document.getElementById("f-acertos").value) || 0,
+        total: Number(document.getElementById("f-total").value) || 0,
+        rendimento: Number(document.getElementById("f-rend").value) || 0,
+        assuntos: JSON.stringify(window.assuntosLista)
+      };
+
+      try {
+        const res = await fetch("/salvar-registro", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        
+        const data = await res.json();
+        
+        if (data.success) {
+          showMessage("Registro salvo com sucesso! 🎉", "success");
+          
+          // ========== LIMPAR OS CAMPOS APÓS O ENVIO ==========
+          // Limpar campos de tempo
+          document.getElementById("f-teoria").value = "";
+          document.getElementById("f-exercicio").value = "";
+          document.getElementById("f-correcao").value = "";
+          document.getElementById("f-revisao").value = "";
+          document.getElementById("f-liquido").value = "";
+          
+          // Limpar campos de desempenho
+          document.getElementById("f-acertos").value = "";
+          document.getElementById("f-total").value = "";
+          document.getElementById("f-rend").value = "";
+          
+          // Limpar lista de assuntos
+          window.assuntosLista = [];
+          atualizarListaAssuntos();
+          
+        } else {
+          showMessage(data.message || "Erro ao salvar registro", "error");
+        }
+      } catch (error) {
+        console.error("Erro ao enviar registro:", error);
+        showMessage("Erro ao conectar com o servidor", "error");
+      } finally {
+        // Reabilitar o botão
+        btnSend.disabled = false;
+        btnSend.innerHTML = originalText;
+      }
+    }
+
+    // ========== FUNÇÕES PARA SIMULADOS ==========
+    async function enviarSimulado() {
+      console.log("Função enviarSimulado chamada"); // Debug
+      
+      const nomeSimulado = document.getElementById('simuladoNome')?.value.trim();
+      const linguagens = parseInt(document.getElementById('simuladoLinguagens')?.value) || 0;
+      const humanas = parseInt(document.getElementById('simuladoHumanas')?.value) || 0;
+      const exatas = parseInt(document.getElementById('simuladoExatas')?.value) || 0;
+      const natureza = parseInt(document.getElementById('simuladoNatureza')?.value) || 0;
+
+      if (!nomeSimulado) {
+        showMessageSimulado('Por favor, informe o nome do simulado.', 'error');
+        return;
+      }
+
+      const payload = {
+        nome_simulado: nomeSimulado,
+        linguagens: linguagens,
+        humanas: humanas,
+        exatas: exatas,
+        natureza: natureza
+      };
+
+      console.log("Payload do simulado:", payload); // Debug
+
+      try {
+        const res = await fetch("/salvar-simulado", {
+          method: "POST",
+          headers: { 
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+        
+        if (!res.ok) {
+          throw new Error(`Erro HTTP: ${res.status}`);
+        }
+        
+        const data = await res.json();
+        console.log("Resposta do servidor:", data); // Debug
+        
+        if (data.success) {
+          showMessageSimulado("Simulado salvo com sucesso! 🎉", "success");
+          // Limpar os campos
+          if (document.getElementById('simuladoNome')) document.getElementById('simuladoNome').value = '';
+          if (document.getElementById('simuladoLinguagens')) document.getElementById('simuladoLinguagens').value = '';
+          if (document.getElementById('simuladoHumanas')) document.getElementById('simuladoHumanas').value = '';
+          if (document.getElementById('simuladoExatas')) document.getElementById('simuladoExatas').value = '';
+          if (document.getElementById('simuladoNatureza')) document.getElementById('simuladoNatureza').value = '';
+          
+          // Recarregar a lista de simulados
+          carregarMeusSimulados();
+        } else {
+          showMessageSimulado(data.message || "Erro ao salvar simulado", "error");
+        }
+      } catch (error) {
+        console.error("Erro ao enviar simulado:", error);
+        showMessageSimulado(`Erro: ${error.message}`, "error");
+      }
+    }
+
+    // Função para carregar os simulados do usuário
+    async function carregarMeusSimulados() {
+      try {
+        const res = await fetch("/meus-simulados");
+        
+        if (!res.ok) {
+          throw new Error(`Erro HTTP: ${res.status}`);
+        }
+        
+        const data = await res.json();
+        
+        if (data.success) {
+          renderizarListaSimulados(data.simulados);
+        } else {
+          const lista = document.getElementById('listaSimulados');
+          if (lista) lista.innerHTML = '<p class="small">Erro ao carregar simulados.</p>';
+        }
+      } catch (error) {
+        console.error("Erro ao carregar simulados:", error);
+        const lista = document.getElementById('listaSimulados');
+        if (lista) lista.innerHTML = `<p class="small">Erro: ${error.message}</p>`;
+      }
+    }
+
+    // Função para renderizar a lista de simulados
+    function renderizarListaSimulados(simulados) {
+      const lista = document.getElementById('listaSimulados');
+      if (!lista) return;
+      
+      if (!simulados || simulados.length === 0) {
+        lista.innerHTML = '<p class="small">Nenhum simulado registrado ainda.</p>';
+        return;
+      }
+
+      let html = '';
+      simulados.forEach(simulado => {
+        const data = new Date(simulado.data_envio).toLocaleDateString('pt-BR');
+        const totalAcertos = simulado.linguagens + simulado.humanas + simulado.exatas + simulado.natureza;
+        
+        html += `
+          <div class="assunto-item" style="margin-bottom: 0.75rem; flex-direction: column; align-items: flex-start; gap: 0.5rem;">
+            <div style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
+              <strong style="font-size: 1rem;">${simulado.nome_simulado}</strong>
+              <span class="small">${data}</span>
+            </div>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; font-size: 0.875rem;">
+              <span>Linguagens: <strong>${simulado.linguagens}</strong></span>
+              <span>Humanas: <strong>${simulado.humanas}</strong></span>
+              <span>Exatas: <strong>${simulado.exatas}</strong></span>
+              <span>Natureza: <strong>${simulado.natureza}</strong></span>
+              <span style="color: hsl(var(--primary)); font-weight: 700;">Total: ${totalAcertos}/180</span>
+            </div>
+          </div>
+        `;
+      });
+      
+      lista.innerHTML = html;
+    }
+
+    function showMessageSimulado(text, type = "success") {
+      const msgEl = document.getElementById("msgSimulado");
+      if (!msgEl) return;
+      
+      msgEl.textContent = text;
+      msgEl.className = "message " + type;
+      
+      setTimeout(() => {
+        msgEl.textContent = "";
+        msgEl.className = "message";
+      }, 5000);
+    }
+    function getWeekNumber(date) {
+  const firstDayOfYear = new Date(date.getFullYear(), 0, 1);
+  const pastDaysOfYear = (date - firstDayOfYear) / 86400000;
+  return Math.ceil((pastDaysOfYear + firstDayOfYear.getDay() + 1) / 7);
+}
+// Na função enviarRegistro, adicione este código após o envio bem-sucedido
+async function enviarRegistro() {
+  const btnSend = document.getElementById("btn-send");
+  const originalText = btnSend.innerHTML;
+  
+  // Desabilitar o botão para evitar múltiplos cliques
+  btnSend.disabled = true;
+  btnSend.innerHTML = "⏳ Salvando...";
+
+  const payload = {
+    semana,
+    dia: diaSelecionado,
+    materia: materiaSelecionada,
+    teoria: Number(document.getElementById("f-teoria").value) || 0,
+    exercicio: Number(document.getElementById("f-exercicio").value) || 0,
+    correcao: Number(document.getElementById("f-correcao").value) || 0,
+    revisao: Number(document.getElementById("f-revisao").value) || 0,
+    tempo_liquido: Number(document.getElementById("f-liquido").value) || 0,
+    acertos: Number(document.getElementById("f-acertos").value) || 0,
+    total: Number(document.getElementById("f-total").value) || 0,
+    rendimento: Number(document.getElementById("f-rend").value) || 0,
+    assuntos: JSON.stringify(window.assuntosLista)
+  };
+
+  try {
+    const res = await fetch("/salvar-registro", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    
+    const data = await res.json();
+    
+    if (data.success) {
+      showMessage("Registro salvo com sucesso! 🎉", "success");
+      
+      // ========== LIMPAR OS CAMPOS APÓS O ENVIO ==========
+      // Limpar campos de tempo
+      document.getElementById("f-teoria").value = "";
+      document.getElementById("f-exercicio").value = "";
+      document.getElementById("f-correcao").value = "";
+      document.getElementById("f-revisao").value = "";
+      document.getElementById("f-liquido").value = "";
+      
+      // Limpar campos de desempenho
+      document.getElementById("f-acertos").value = "";
+      document.getElementById("f-total").value = "";
+      document.getElementById("f-rend").value = "";
+      
+      // Limpar lista de assuntos
+      window.assuntosLista = [];
+      atualizarListaAssuntos();
+      
+    } else {
+      showMessage(data.message || "Erro ao salvar registro", "error");
+    }
+  } catch (error) {
+    console.error("Erro ao enviar registro:", error);
+    showMessage("Erro ao conectar com o servidor", "error");
+  } finally {
+    // Reabilitar o botão
+    btnSend.disabled = false;
+    btnSend.innerHTML = originalText;
+  }
+}
+</script>
+
+</body>
+</html>
